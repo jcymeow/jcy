@@ -132,11 +132,6 @@ class FeatureView:
         self.add_tab(rune_tab, "道具提醒")
         self.feature_vars[Function.ITEM_NOTIFICATION.value] = rune_tab
 
-        # --- 魔法装备染色 ---
-        magic_tab = MagicAffixUnifiedTable(notebook, MAGIC_AFFIXS, jcy_config.SETTINGS.get(Function.MAGIC_ITEM.value, {}))
-        self.add_tab(magic_tab, "蓝装染色")
-        self.feature_vars[Function.MAGIC_ITEM.value] = magic_tab
-
         # --- 素材管理 ---
         asset_tab = AssetManagerUI(notebook, self.controller)
         self.add_tab(asset_tab, "素材管理")
@@ -384,6 +379,22 @@ Email: CMCC_1020@163.com
                             sticky="ew", padx=10, pady=5)
                     current_col += colspan
                     self.feature_vars[fid] = feature
+
+                elif WINDOWS == child["type"]:
+                    feature = LabeledWindowButton(
+                        tab,
+                        feature_id=fid,
+                        data=child,
+                        controller=self.controller
+                    )
+                    # 自动换行逻辑
+                    if current_col + colspan > total_columns:
+                        current_row += 1
+                        current_col = 0
+                    feature.grid(row=current_row, column=current_col, columnspan=colspan,
+                            sticky="ew", padx=10, pady=5)
+                    current_col += colspan
+                    # self.feature_vars[fid] = feature
 
                 elif SEPARATOR == type:
                     current_row += 1  
@@ -976,6 +987,91 @@ class LabeledSelect(ttk.LabelFrame):
         return self.cget("text")
 
 
+class LabeledWindowButton(ttk.LabelFrame):
+    """带弹窗配置入口的控件。"""
+
+    def __init__(self, master, feature_id, data, controller=None, **kwargs):
+        super().__init__(master, text=data["text"], **kwargs)
+
+        self.feature_id = feature_id
+        self.controller = controller
+
+        params = data.get("params", {})
+        self.window_name = params["name"]
+        self.view_class = params["view"]
+        self.window = None
+
+        self.button = ttk.Button(
+            self,
+            text=self.window_name,
+            command=self.open_window
+        )
+        self.button.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
+
+        self.columnconfigure(0, weight=1)
+
+    def open_window(self):
+        """打开模态配置窗口。"""
+        if self.window is not None and self.window.winfo_exists():
+            self.window.deiconify()
+            self.window.lift()
+            self.window.focus_force()
+            return
+
+        master = self.winfo_toplevel()
+
+        self.window = tk.Toplevel(master)
+        self.window.title(self.window_name)
+        self.window.geometry(f"{APP_SIZE['width']}x{APP_SIZE['height']}")
+
+        # 等待主窗口布局完成，获取准确坐标
+        master.update_idletasks()
+
+        x = master.winfo_rootx() + 40
+        y = master.winfo_rooty() + 40
+        self.window.geometry(f"{APP_SIZE['width']}x{APP_SIZE['height']}+{x}+{y}")
+
+        # 设置为主窗口的子窗口，并锁定主窗口交互
+        self.window.transient(master)
+
+        try:
+            self.view = self.view_class(self.window, controller=self.controller)
+            self.view.pack(fill="both", expand=True)
+
+            self.window.protocol(
+                "WM_DELETE_WINDOW",
+                self.close_window,
+            )
+
+            # 等待内容完成布局后再显示模态窗口
+            self.window.update_idletasks()
+            self.window.grab_set()
+            self.window.focus_force()
+
+        except Exception:
+            self.window.destroy()
+            self.window = None
+            self.view = None
+            raise
+
+    def close_window(self):
+        """关闭配置窗口。"""
+        if self.window is not None and self.window.winfo_exists():
+            try:
+                self.window.grab_release()
+            except tk.TclError:
+                pass
+
+            self.window.destroy()
+
+        self.window = None
+        self.view = None
+
+    @property
+    def text(self):
+        return self.cget("text")
+
+
 class ItemNotificationTable(tk.Frame):
     COLUMNS = ["名稱", "語音提示", "光柱提示", "光圈提示", "掉落提示"]
     
@@ -1092,66 +1188,134 @@ class ItemNotificationTable(tk.Frame):
 
 
 class MagicAffixUnifiedTable(tk.Frame):
-    """
-    统一显示魔法词缀（前缀/后缀）表格
-    key 带 PREFIX_/SUFFIX_ 行号，后台可以区分
-    """
+    """统一显示魔法词缀（前缀/后缀）表格。"""
+
     COLUMNS = ["名稱", "效果", "備註", "勾選"]
 
-    def __init__(self, master, data_dict, settings_dict=None, **kwargs):
-        """
-        :param master: 父控件
-        :param data_dict: {key: {"Name":..., "NameStr":..., "effect":..., "remark":...}, ...}
-        :param settings_dict: {key: bool, ...} 初始化勾选状态
-        """
-        # ---- 自定义参数先保存 ----
-        self.data_dict = data_dict
-        self.settings_dict = settings_dict or {}
-        self.vars = {}  # key -> BooleanVar
+    def __init__(self, master, controller, **kwargs):
+        super().__init__(master, **kwargs)
 
-        # ---- 只把 tkinter 支持的 kwargs 传给 Frame ----
-        tk.Frame.__init__(self, master, **kwargs)
+        # 数据和设置直接在类内获取
+        self.controller = controller
+        self.data_dict = MAGIC_AFFIXS
+        self.settings_dict = jcy_config.SETTINGS.get(Function.MAGIC_ITEM.value, {})
+        self.vars = {}
 
+        # 表格区域
+        self.table_frame = tk.Frame(self)
+        self.table_frame.pack(fill="both", expand=True)
+
+        self._create_table()
+
+        # 底部按钮区域
+        self.button_frame = ttk.Frame(self)
+        self.button_frame.pack(fill="x", padx=10, pady=8)
+
+        ttk.Button(
+            self.button_frame,
+            text="保存设置",
+            command=self.save_and_close,
+        ).pack(side="right")
+
+    def _create_table(self):
+        """创建表格"""
         # ---------- Canvas + 滚动条 ----------
-        self.canvas = tk.Canvas(self, highlightthickness=0)
-        self.vbar = tk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
+        self.canvas = tk.Canvas(self.table_frame, highlightthickness=0)
+        self.vbar = tk.Scrollbar(
+            self.table_frame,
+            orient="vertical",
+            command=self.canvas.yview,
+        )
         self.canvas.configure(yscrollcommand=self.vbar.set)
+
         self.vbar.pack(side="right", fill="y")
         self.canvas.pack(side="left", fill="both", expand=True)
 
         self._tbl = tk.Frame(self.canvas)
-        tbl_window = self.canvas.create_window((0, 0), window=self._tbl, anchor="nw")
-        self._tbl.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
-        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(tbl_window, width=e.width))
+        tbl_window = self.canvas.create_window(
+            (0, 0),
+            window=self._tbl,
+            anchor="nw",
+        )
+
+        self._tbl.bind(
+            "<Configure>",
+            lambda e: self.canvas.configure(
+                scrollregion=self.canvas.bbox("all")
+            ),
+        )
+        self.canvas.bind(
+            "<Configure>",
+            lambda e: self.canvas.itemconfigure(
+                tbl_window,
+                width=e.width,
+            ),
+        )
 
         # ---------- 表头 ----------
         header_font = font.Font(weight="bold", size=10)
+
         for j, col in enumerate(self.COLUMNS):
-            tk.Label(self._tbl, text=col, font=header_font,
-                     borderwidth=1, relief="solid", bg="#d9d9d9",
-                     anchor="center").grid(row=0, column=j, sticky="nsew", ipadx=4, ipady=6)
+            tk.Label(
+                self._tbl,
+                text=col,
+                font=header_font,
+                borderwidth=1,
+                relief="solid",
+                bg="#d9d9d9",
+                anchor="center",
+            ).grid(
+                row=0,
+                column=j,
+                sticky="nsew",
+                ipadx=4,
+                ipady=6,
+            )
+
         self._tbl.grid_rowconfigure(0, minsize=30)
 
         # ---------- 构建数据行 ----------
-        for i, (key, info) in enumerate(data_dict.items()):
-            # 名称
-            tk.Label(self._tbl, text=info["NameStr"], borderwidth=1, relief="solid", anchor="w")\
-                .grid(row=i+1, column=0, sticky="nsew")
-            # 效果
-            tk.Label(self._tbl, text=info["effect"], borderwidth=1, relief="solid", anchor="w")\
-                .grid(row=i+1, column=1, sticky="nsew")
-            # 备注
-            tk.Label(self._tbl, text=info["remark"], borderwidth=1, relief="solid", anchor="w")\
-                .grid(row=i+1, column=2, sticky="nsew")
-            # 勾选框
-            checked = self.settings_dict.get(key, False)
-            var = tk.BooleanVar(value=checked)
+        for i, (key, info) in enumerate(self.data_dict.items()):
+            tk.Label(
+                self._tbl,
+                text=info["NameStr"],
+                borderwidth=1,
+                relief="solid",
+                anchor="w",
+            ).grid(row=i + 1, column=0, sticky="nsew")
 
-            cb_frame = tk.Frame(self._tbl, borderwidth=1, relief="solid")  # <-- 外框
-            cb_frame.grid(row=i+1, column=3, sticky="nsew")
+            tk.Label(
+                self._tbl,
+                text=info["effect"],
+                borderwidth=1,
+                relief="solid",
+                anchor="w",
+            ).grid(row=i + 1, column=1, sticky="nsew")
 
-            cb = tk.Checkbutton(cb_frame, variable=var)
-            cb.pack(expand=True, fill="both")  # 让Checkbutton填满Frame
+            tk.Label(
+                self._tbl,
+                text=info["remark"],
+                borderwidth=1,
+                relief="solid",
+                anchor="w",
+            ).grid(row=i + 1, column=2, sticky="nsew")
+
+            var = tk.BooleanVar(
+                master=self,
+                value=self.settings_dict.get(key, False),
+            )
+
+            cb_frame = tk.Frame(
+                self._tbl,
+                borderwidth=1,
+                relief="solid",
+            )
+            cb_frame.grid(row=i + 1, column=3, sticky="nsew")
+
+            tk.Checkbutton(
+                cb_frame,
+                variable=var,
+            ).pack(expand=True, fill="both")
 
             self.vars[key] = var
 
@@ -1159,25 +1323,39 @@ class MagicAffixUnifiedTable(tk.Frame):
         for c in range(4):
             self._tbl.grid_columnconfigure(c, weight=1)
 
-        # 启用鼠标滚轮滚动
         self._enable_mousewheel_scroll()
 
-    # ---------- 外部接口 ----------
     def get(self):
-        """
-        返回当前勾选状态
-        :return: {key: bool, ...}
-        """
-        return {k: v.get() for k, v in self.vars.items()}
+        """返回当前勾选状态。"""
+        return {key: var.get() for key, var in self.vars.items()}
 
     def set(self, cfg):
-        """
-        应用外部配置到 UI
-        :param cfg: {key: bool, ...}
-        """
-        for k, val in cfg.items():
-            if k in self.vars:
-                self.vars[k].set(val)
+        """应用外部配置。"""
+        for key, value in cfg.items():
+            if key in self.vars:
+                self.vars[key].set(value)
+
+    def save_and_close(self):
+        """保存设置，确认成功后关闭弹窗。"""
+        cfg = self.get()
+
+        try:
+            self._save_settings(cfg)
+        except Exception as exc:
+            messagebox.showerror(
+                "保存失败",
+                f"保存设置时发生错误：\n{exc}",
+                parent=self.winfo_toplevel(),
+            )
+            return
+
+        messagebox.showinfo(
+            "保存成功",
+            "设置已保存。",
+            parent=self.winfo_toplevel(),
+        )
+
+        self.winfo_toplevel().destroy()
 
     # ---------- 鼠标滚轮 ----------
     def _enable_mousewheel_scroll(self):
@@ -1186,6 +1364,15 @@ class MagicAffixUnifiedTable(tk.Frame):
             return "break"
         self.canvas.bind("<Enter>", lambda e: self.canvas.bind_all("<MouseWheel>", _on_mousewheel))
         self.canvas.bind("<Leave>", lambda e: self.canvas.unbind_all("<MouseWheel>"))
+
+    def _save_settings(self, cfg):
+        """独立保存配置。"""
+        # save settings
+        jcy_config.SETTINGS[Function.MAGIC_ITEM.value] = cfg
+        self.controller.feature_state_manager.save_settings(jcy_config.SETTINGS)
+        self.controller.feature_state_manager.load_settings()
+        # modify txt
+        self.controller.file_operations.modify_magic_affixs(cfg)
 
 
 class D2RLauncherApp(tk.Frame):

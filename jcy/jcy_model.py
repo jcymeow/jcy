@@ -1,5 +1,6 @@
 import json
 from tkinter import messagebox
+from jcy_view import MagicAffixUnifiedTable
 from jcy_constants import *
 from jcy_paths import *
 
@@ -628,10 +629,20 @@ class FeatureConfig:
                         {
                             "fid": Function.EQIUPMENT_SETTING.value,
                             "type": CHECK,
-                            "text": "魔法/蓝色装备-设置",
-                            "colspan": 50,
+                            "text": "蓝装染色",
+                            "colspan": 25,
                             "params": {
-                                "2": "开启 自定义魔法/蓝色装备染色"
+                                "2": "开启 蓝色染色"
+                            }
+                        },
+                        {
+                            "fid": Function.MAGIC_ITEM.value,
+                            "type": WINDOWS,
+                            "text": "配置",
+                            "colspan": 25,
+                            "params": {
+                                "name": "蓝装染色",
+                                "view": MagicAffixUnifiedTable
                             }
                         },
                         {

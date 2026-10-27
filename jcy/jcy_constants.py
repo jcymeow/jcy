@@ -127,6 +127,7 @@ ARRAY = "Array"
 SELECT = "Select"
 SEPARATOR = "Separator"
 LOCATION = "Location"
+WINDOWS = "Windows"
 # Controller Type -->
 
 # 道具提醒 Keys
@@ -1571,6 +1572,7 @@ __all__ = [
     'ARRAY',
     'SELECT',
     'LOCATION',
+    'WINDOWS',
     'SEPARATOR',
     'REGION_DOMAIN_MAP',
     'REGION_NAME_MAP',
