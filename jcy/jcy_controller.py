@@ -286,9 +286,7 @@ class FeatureController:
             Function.ITEM_NAME_STAR.value: self.file_operations.modify_item_name_star,
             # 道具-提醒
             Function.ITEM_NOTIFICATION.value: self.file_operations.modify_item_notification,
-            # 藍裝染色
-            Function.MAGIC_ITEM.value: self.file_operations.modify_magic_affixs,
-
+            
             # --- Switch区 ---
             # 动画.角色尸体.添加光照指引
             Function.ANIMATION_CHARACTER_REMAINS_ADD_POINTER.value: self.file_operations.switch_remains_pointer,

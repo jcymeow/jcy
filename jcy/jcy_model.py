@@ -629,19 +629,19 @@ class FeatureConfig:
                         {
                             "fid": Function.EQIUPMENT_SETTING.value,
                             "type": CHECK,
-                            "text": "蓝装染色",
+                            "text": "装备-魔法/蓝装",
                             "colspan": 25,
                             "params": {
-                                "2": "开启 蓝色染色"
+                                "2": "开启 自定染色"
                             }
                         },
                         {
                             "fid": Function.MAGIC_ITEM.value,
                             "type": WINDOWS,
-                            "text": "配置",
+                            "text": "装备-魔法/蓝装",
                             "colspan": 25,
                             "params": {
-                                "name": "蓝装染色",
+                                "name": "配置染色",
                                 "view": MagicAffixUnifiedTable
                             }
                         },

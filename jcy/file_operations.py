@@ -896,6 +896,13 @@ class FileOperations:
 
         custom_magic_item_color = "2" in keys
         funcs.append(self.common_rename(_files, custom_magic_item_color))
+
+        # SC染色
+        new_value = 8 if "2" in keys else 0
+        _file = "data/global/excel/misc.txt"
+        _key = "name"
+        _records = {"Small Charm": {"Transform": new_value, "InvTrans": new_value}}
+        funcs.append(self.common_modify_excel(file=_file, key=_key, records=_records))
         
         results = [f for f in funcs]
         summary = tuple(sum(values) for values in zip(*results))       
