@@ -2,6 +2,8 @@ import copy
 import csv
 import json
 import os
+import urllib.error
+import urllib.request
 import shutil
 import re
 import time
@@ -2749,11 +2751,54 @@ class FileOperations:
         return self.modify_selected_language(Language.ZHTW.value)
     
 
-    def modify_data_version_build(self, value: str):
-        """修改数据版本"""
+    def modify_data_version_build(self, server: str | None = None):
+        """修改数据版本根据区服"""
+        
+        SETTING_VALUE = jcy_config.SETTINGS.get(Function.SERVER_GAME_VERSION.value, "")
+        server_key = (server or SETTING_VALUE).strip().upper()
+        if server_key not in {"NETEASE", "BATTLENET"}:
+            return 0, 0
+
+        try:
+            req = urllib.request.Request(
+                D2R_DATA_VERSION_URL,
+                headers={"Cache-Control": "no-cache", "User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                raw_text = resp.read().decode("utf-8")
+        except (urllib.error.URLError, TimeoutError, UnicodeDecodeError):
+            return 0, 0
+
+        version_map = {}
+        for line in raw_text.splitlines():
+            clean_line = line.strip()
+            if not clean_line or clean_line.startswith("#") or "=" not in clean_line:
+                continue
+            k, v = clean_line.split("=", 1)
+            version_map[k.strip().upper()] = v.strip()
+
+        target_version = version_map.get(server_key)
+        if not target_version:
+            return 0, 0
+
         file_path = os.path.join(MOD_PATH, "data/global/dataversionbuild.txt")
+        os.makedirs(os.path.dirname(file_path), exist_ok=True)
+
+        current_version = None
+        if os.path.exists(file_path):
+            try:
+                with open(file_path, "r", encoding="utf-8") as f:
+                    current_version = f.read().strip()
+            except OSError:
+                current_version = None
+
+        # 版本号一致则无需重复写入
+        if current_version == target_version:
+            return 1, 1
+
         with open(file_path, "w", encoding="utf-8") as f:
-            f.write(value)
+            f.write(target_version)
+
         return 1, 1
 
 

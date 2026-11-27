@@ -45,11 +45,13 @@ class FeatureConfig:
                             }
                         },
                         {
-                            "fid": Function.DATA_VERSION_BUILD.value,
-                            "type": TEXT,
-                            "text": "数据版本",
+                            "fid": Function.SERVER_GAME_VERSION.value,
+                            "type": RADIO,
+                            "text": "游戏服(数据版本)",
                             "colspan": 50,
                             "params": {
+                                "NETEASE": "国服(网易)",
+                                "BATTLENET": "国际服(暴雪)",
                             }
                         },
                         {

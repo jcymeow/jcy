@@ -81,6 +81,9 @@ class FeatureController:
         if need_upgrade:
             self.upgrade_setting()
 
+        # D2R游戏版本号检查/更新
+        self.file_operations.modify_data_version_build()
+
         # 初始化 UI (根据jcy_model, 并设置默认值)
         self.feature_config.all_features_config
         self.feature_view = FeatureView(master, self.feature_config.all_features_config, self)
@@ -177,8 +180,8 @@ class FeatureController:
             Function.ZHCN.value: self.file_operations.modify_zhCN_language,
             # 暴雪国际服语言翻译(装备/道具/符文/符文之语)
             Function.ZHTW.value: self.file_operations.modify_zhTW_language,
-            # 数据版本
-            Function.DATA_VERSION_BUILD.value: self.file_operations.modify_data_version_build,
+            # 游戏服(数据版本)
+            Function.SERVER_GAME_VERSION.value: self.file_operations.modify_data_version_build,
             # 背景板透明度
             Function.BACKGROUND_COLOR.value: self.file_operations.modify_background_color,
             # 弓弩弹药量提示

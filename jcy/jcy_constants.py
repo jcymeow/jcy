@@ -25,6 +25,11 @@ APP_DATE = "20260927"
 # 控制器全称
 APP_FULL_NAME = f"{APP_NAME}_{APP_VERSION}"
 
+D2R_DATA_VERSION_URL = (
+    "https://gist.githubusercontent.com/jcymeow/"
+    "458cf103c56cd62d5b14eb9a65b9e4cd/raw/dataversionbuild.txt"
+)
+
 # 控制器窗口默认大小
 APP_SIZE = {
     "width": 754,
@@ -1414,7 +1419,7 @@ SKILL_LOGO = {
 class Function(Enum):
     ZHCN = "zhCN"
     ZHTW = "zhTW"
-    DATA_VERSION_BUILD = "DataVersionBuild"
+    SERVER_GAME_VERSION = "ServerGameVersion"
     BACKGROUND_COLOR = "BackgroundColor"
     ARROW_BOLT_TIPS = "ArrowBoltTips"
 
@@ -1560,6 +1565,7 @@ __all__ = [
     'APP_NAME',
     'APP_VERSION',
     'APP_FULL_NAME',
+    'D2R_DATA_VERSION_URL',
     'APP_DATE',
     'APP_SIZE',
     'ASSET_PATH',
