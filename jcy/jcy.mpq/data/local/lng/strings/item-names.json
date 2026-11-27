@@ -9387,7 +9387,7 @@
     "id": 2604,
     "Key": "Griswolds Edge",
     "enUS": "ÿc1[120ED/12-25FD]\nÿc4Griswold's Edge",
-    "zhTW": "格里斯瓦德之刃 ÿcUGriswold's Edge ÿc1[120ED/12-25FD]",
+    "zhTW": "格里斯瓦德之刃 ÿcUGriswold's Edge ÿc1[160ED/12-25FD]",
     "deDE": "Griswolds Schneide",
     "esES": "Filo de Griswold",
     "frFR": "Lame de Griswold",
@@ -9398,7 +9398,7 @@
     "jaJP": "グリズウォルドの刃",
     "ptBR": "Lâmina de Griswold",
     "ruRU": "Меч Гризвольда",
-    "zhCN": "格里斯瓦德之刃 ÿcUGriswold's Edge ÿc1[120ED/12-25FD]"
+    "zhCN": "格里斯瓦德之刃 ÿcUGriswold's Edge ÿc1[160ED/12-25FD]"
   },
   {
     "id": 2605,
@@ -9676,7 +9676,7 @@
     "id": 2621,
     "Key": "The Tannr Gorerod",
     "enUS": "ÿc1[100ED]\nÿc4The Tannr Gorerod",
-    "zhTW": "坦納血杖 ÿcUThe Tannr Gorerod ÿc1[100ED]",
+    "zhTW": "坦納血杖 ÿcUThe Tannr Gorerod ÿc1[220ED/9LM]",
     "deDE": "der Tannr-Blutstab",
     "esES": "Caña sangrienta de Tannr",
     "frFR": "Apex sanglant de Tannr",
@@ -9687,13 +9687,13 @@
     "jaJP": "タナー・ゴアロッド",
     "ptBR": "Sanguinário de Tannr",
     "ruRU": "Кровавая пика Таннра",
-    "zhCN": "坦納血杖 ÿcUThe Tannr Gorerod ÿc1[100ED]"
+    "zhCN": "坦納血杖 ÿcUThe Tannr Gorerod ÿc1[220ED/9LM]"
   },
   {
     "id": 2622,
     "Key": "Dimoaks Hew",
     "enUS": "Dimoak's Hew",
-    "zhTW": "迪馬克的砍刀 ÿcUDimoak's Hew",
+    "zhTW": "迪馬克的砍刀 ÿcUDimoak's Hew ÿc1[150ED]",
     "deDE": "Dummeiches Haudrauf",
     "esES": "Talla de Dimoak",
     "frFR": "Bardiche de Dimoak",
@@ -9704,7 +9704,7 @@
     "jaJP": "ディモークズ・ヒュー",
     "ptBR": "Corte de Dimoak",
     "ruRU": "Коса Димоака",
-    "zhCN": "迪馬克的砍刀 ÿcUDimoak's Hew"
+    "zhCN": "迪馬克的砍刀 ÿcUDimoak's Hew ÿc1[150ED]"
   },
   {
     "id": 2623,
@@ -9795,7 +9795,7 @@
     "id": 2628,
     "Key": "Bane Ash",
     "enUS": "ÿc1[60ED]\nÿc4Bane Ash",
-    "zhTW": "禍根之灰 ÿcUBane Ash ÿc1[60ED]",
+    "zhTW": "禍根之灰 ÿcUBane Ash",
     "deDE": "Giftasche",
     "esES": "Ceniza funesta",
     "frFR": "Frêne du fléau",
@@ -9806,13 +9806,13 @@
     "jaJP": "ベイン・アッシュ",
     "ptBR": "Cajado Arruinante",
     "ruRU": "Проклятый пепел",
-    "zhCN": "禍根之灰 ÿcUBane Ash ÿc1[60ED]"
+    "zhCN": "禍根之灰 ÿcUBane Ash"
   },
   {
     "id": 2629,
     "Key": "Serpent Lord",
     "enUS": "ÿc1[40ED]\nÿc4Serpent Lord",
-    "zhTW": "海蛇之王 ÿcUSerpent Lord ÿc1[40ED]",
+    "zhTW": "海蛇之王 ÿcUSerpent Lord ÿc1[80ED]",
     "deDE": "Natternfürst",
     "esES": "Señor de la serpiente",
     "frFR": "Seigneur serpent",
@@ -9823,7 +9823,7 @@
     "jaJP": "サーペント・ロード",
     "ptBR": "Lorde Serpente",
     "ruRU": "Повелитель змей",
-    "zhCN": "海蛇之王 ÿcUSerpent Lord ÿc1[40ED]"
+    "zhCN": "海蛇之王 ÿcUSerpent Lord ÿc1[80ED]"
   },
   {
     "id": 2630,
@@ -9931,7 +9931,7 @@
     "id": 2636,
     "Key": "Piercerib",
     "enUS": "ÿc1[60ED]\nÿc4Rogue's Bow",
-    "zhTW": "俠盜之弓 ÿcURogue's Bow ÿc1[60ED]",
+    "zhTW": "俠盜之弓 ÿcURogue's Bow ÿc1[60ED/3火焰箭|3冰霜箭]",
     "deDE": "Jägerbogen",
     "esES": "Arco de la arpía",
     "frFR": "Arc du rogue",
@@ -9942,7 +9942,7 @@
     "jaJP": "ローグ・ボウ",
     "ptBR": "Arco Renegado",
     "ruRU": "Разбойничий лук",
-    "zhCN": "俠盜之弓 ÿcURogue's Bow ÿc1[60ED]"
+    "zhCN": "俠盜之弓 ÿcURogue's Bow ÿc1[60ED/3火焰箭|3冰霜箭]"
   },
   {
     "id": 2637,
@@ -10441,7 +10441,7 @@
     "id": 2666,
     "Key": "Victors Silk",
     "enUS": "ÿc1[120ED]\nÿc4Silks of the Victor",
-    "zhTW": "勝利者的絲綢 ÿcUSilks of the Victor ÿc1[120ED]",
+    "zhTW": "勝利者的絲綢 ÿcUSilks of the Victor ÿc1[100ED/120EDef]",
     "deDE": "Seide des Siegers",
     "esES": "Sedas del victorioso",
     "frFR": "Couleurs du vainqueur",
@@ -10452,7 +10452,7 @@
     "jaJP": "勝者のシルク",
     "ptBR": "Sedas do Vitorioso",
     "ruRU": "Шелка победителя",
-    "zhCN": "勝利者的絲綢 ÿcUSilks of the Victor ÿc1[120ED]"
+    "zhCN": "勝利者的絲綢 ÿcUSilks of the Victor ÿc1[100ED/120EDef]"
   },
   {
     "id": 2667,
@@ -17020,7 +17020,7 @@
     "id": 21286,
     "Key": "Coldkill",
     "enUS": "ÿc1[190ED]\nÿc4Coldkill",
-    "zhTW": "冷殺 ÿcUColdkill ÿc1[190ED]",
+    "zhTW": "冷殺 ÿcUColdkill ÿc1[100CD/200ED]",
     "deDE": "Kältetod",
     "esES": "Sanguinaria",
     "frFR": "Mort froide",
@@ -17031,7 +17031,7 @@
     "jaJP": "コールドキル",
     "ptBR": "Morte Gélida",
     "ruRU": "Ледоруб",
-    "zhCN": "冷殺 ÿcUColdkill ÿc1[190ED]"
+    "zhCN": "冷殺 ÿcUColdkill ÿc1[100CD/200ED]"
   },
   {
     "id": 21287,
@@ -17428,7 +17428,7 @@
     "id": 21310,
     "Key": "Earthshaker",
     "enUS": "Earthshaker",
-    "zhTW": "震地者 ÿcUEarthshaker",
+    "zhTW": "震地者 ÿcUEarthshaker ÿc1[5烈焰爪擊]",
     "deDE": "Erderschütterer",
     "esES": "Creador de conmociones",
     "frFR": "Trembleterre",
@@ -17439,7 +17439,7 @@
     "jaJP": "アースシェイカー",
     "ptBR": "Treme-terra",
     "ruRU": "Землетряс",
-    "zhCN": "震地者 ÿcUEarthshaker"
+    "zhCN": "震地者 ÿcUEarthshaker ÿc1[5烈焰爪擊]"
   },
   {
     "id": 21311,
@@ -17700,7 +17700,7 @@
     "id": 21326,
     "Key": "Swordguard",
     "enUS": "ÿc1[180ED/20RES]\nÿc4Swordguard",
-    "zhTW": "劍衛 ÿcUSwordguard ÿc1[180ED/20RES]",
+    "zhTW": "劍衛 ÿcUSwordguard ÿc1[230ED/30RES/生命回復 15/25ATD]",
     "deDE": "Schwertwache",
     "esES": "Espada guardiana",
     "frFR": "Lame-cerbère",
@@ -17711,7 +17711,7 @@
     "jaJP": "ソードガード",
     "ptBR": "Espada Protetora",
     "ruRU": "Меч-хранитель",
-    "zhCN": "劍衛 ÿcUSwordguard ÿc1[180ED/20RES]"
+    "zhCN": "劍衛 ÿcUSwordguard ÿc1[230ED/30RES/生命回復 15/25ATD]"
   },
   {
     "id": 21327,
@@ -17785,7 +17785,7 @@
     "id": 21331,
     "Key": "The Impaler",
     "enUS": "ÿc1[170ED]\nÿc4The Impaler",
-    "zhTW": "刺穿者 ÿcUThe Impaler ÿc1[170ED]",
+    "zhTW": "刺穿者 ÿcUThe Impaler ÿc1[240ED]",
     "deDE": "Der Aufspießer",
     "esES": "La empaladora",
     "frFR": "L’empaleur",
@@ -17796,7 +17796,7 @@
     "jaJP": "インペイラー",
     "ptBR": "O Empalador",
     "ruRU": "Пронзатель",
-    "zhCN": "刺穿者 ÿcUThe Impaler ÿc1[170ED]"
+    "zhCN": "刺穿者 ÿcUThe Impaler ÿc1[240ED]"
   },
   {
     "id": 21332,
@@ -17955,7 +17955,7 @@
     "id": 21341,
     "Key": "Grim's Burning Dead",
     "enUS": "ÿc1[180ED/250AR]\nÿc4Grim's Burning Dead",
-    "zhTW": "懼焰亡靈 ÿcUGrim's Burning Dead ÿc1[180ED/250AR]",
+    "zhTW": "懼焰亡靈 ÿcUGrim's Burning Dead ÿc1[180ED/250AR/5 火焰魔像]",
     "deDE": "Grims Brennender Tod",
     "esES": "La segadora ardiente",
     "frFR": "Faucheuse de Grim",
@@ -17966,7 +17966,7 @@
     "jaJP": "死神の燃える死",
     "ptBR": "Morto Flamejante Sinistro",
     "ruRU": "Коса горящего мертвеца",
-    "zhCN": "懼焰亡靈 ÿcUGrim's Burning Dead ÿc1[180ED/250AR]"
+    "zhCN": "懼焰亡靈 ÿcUGrim's Burning Dead ÿc1[180ED/250AR/5 火焰魔像]"
   },
   {
     "id": 21342,
@@ -19111,7 +19111,7 @@
     "id": 21410,
     "Key": "Executioner's Justice",
     "enUS": "ÿc1[290ED]\nÿc4Executioner's Justice",
-    "zhTW": "劊子手的裁決 ÿcUExecutioner's Justice ÿc1[290ED]",
+    "zhTW": "劊子手的裁決 ÿcUExecutioner's Justice ÿc1[300ED]",
     "deDE": "Henkers Gerechtigkeit",
     "esES": "Justicia del verdugo",
     "frFR": "Justice du Bourreau",
@@ -19122,7 +19122,7 @@
     "jaJP": "処刑人の正義",
     "ptBR": "Justiça do Carrasco",
     "ruRU": "Правосудие палача",
-    "zhCN": "劊子手的裁決 ÿcUExecutioner's Justice ÿc1[290ED]"
+    "zhCN": "劊子手的裁決 ÿcUExecutioner's Justice ÿc1[300ED]"
   },
   {
     "id": 21411,
@@ -19366,7 +19366,7 @@
     "id": 21425,
     "Key": "Demonhorn's Edge",
     "enUS": "ÿc1[3/3/3/6LL/160ED/77ATD]\nÿc4Demonhorn's Edge",
-    "zhTW": "惡魔角尖 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77反傷]",
+    "zhTW": "惡魔角尖 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77ATD]",
     "deDE": "Dämonenhorns Schneide",
     "esES": "Filo del cuerno del demonio",
     "frFR": "Corne du Démon",
@@ -19377,7 +19377,7 @@
     "jaJP": "デーモンホーンズ・エッジ",
     "ptBR": "Chifres Demoníacos",
     "ruRU": "Рога демона",
-    "zhCN": "惡魔角尖 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77反傷]"
+    "zhCN": "惡魔角尖 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77ATD]"
   },
   {
     "id": 21426,
@@ -22749,7 +22749,7 @@
     "id": 21626,
     "Key": "Veil of Steel",
     "enUS": "Veil of Steel",
-    "zhTW": "鋼鐵面紗 ÿcUVeil of Steel",
+    "zhTW": "鋼鐵面紗 ÿcUVeil of Steel ÿc1[25DR/40MR]",
     "deDE": "Schleier aus Stahl",
     "esES": "Velo de acero",
     "frFR": "Voile d’acier",
@@ -22760,7 +22760,7 @@
     "jaJP": "鋼のヴェール",
     "ptBR": "Véu de Aço",
     "ruRU": "Стальная вуаль",
-    "zhCN": "鋼鐵面紗 ÿcUVeil of Steel"
+    "zhCN": "鋼鐵面紗 ÿcUVeil of Steel ÿc1[25DR/40MR]"
   },
   {
     "id": 21627,
@@ -23004,7 +23004,7 @@
     "id": 21641,
     "Key": "Ethereal Edge",
     "enUS": "ÿc1[180ED/350AR/200DTD/12FA/10DLK]\nÿc4Ethereal Edge",
-    "zhTW": "無形之刃 ÿcUEthereal Edge ÿc1[180ED/350AR/200DTD/12FA/10DLK]",
+    "zhTW": "無形之刃 ÿcUEthereal Edge ÿc1[260ED/350AR/200DTD/12FA/10DLK]",
     "deDE": "Ätherschneide",
     "esES": "Filo etéreo",
     "frFR": "Tranchant éthérien",
@@ -23015,7 +23015,7 @@
     "jaJP": "イシリアル・エッジ",
     "ptBR": "Gume Etéreo",
     "ruRU": "Призрачная грань",
-    "zhCN": "無形之刃 ÿcUEthereal Edge ÿc1[180ED/350AR/200DTD/12FA/10DLK]"
+    "zhCN": "無形之刃 ÿcUEthereal Edge ÿc1[260ED/350AR/200DTD/12FA/10DLK]"
   },
   {
     "id": 21642,

@@ -5522,12 +5522,12 @@
     "Griswolds Edge": {
         "id": 2604,
         "Key": "Griswolds Edge",
-        "enUS": "Griswold's Edge ÿc1[120ED/12-25FD]",
-        "zhTW": "格里斯瓦德之刃 ÿcUGriswold's Edge ÿc1[120ED/12-25FD]",
-        "zhCN": "格里斯沃尔德之锋 ÿcUGriswold's Edge ÿc1[120ED/12-25FD]",
-        "sgCN": "格理斯瓦得的锐利 ÿcUGriswold's Edge ÿc1[120ED/12-25FD]",
-        "sgTW": "格理斯瓦得的銳利 ÿcUGriswold's Edge ÿc1[120ED/12-25FD]",
-        "bnCN": "格里斯沃尔德之锋 ÿcUGriswold's Edge ÿc1[120ED/12-25FD]"
+        "enUS": "Griswold's Edge ÿc1[160ED/12-25FD]",
+        "zhTW": "格里斯瓦德之刃 ÿcUGriswold's Edge ÿc1[160ED/12-25FD]",
+        "zhCN": "格里斯沃尔德之锋 ÿcUGriswold's Edge ÿc1[160ED/12-25FD]",
+        "sgCN": "格理斯瓦得的锐利 ÿcUGriswold's Edge ÿc1[160ED/12-25FD]",
+        "sgTW": "格理斯瓦得的銳利 ÿcUGriswold's Edge ÿc1[160ED/12-25FD]",
+        "bnCN": "格里斯沃尔德之锋 ÿcUGriswold's Edge ÿc1[160ED/12-25FD]"
     },
     "Hellplague": {
         "id": 2605,
@@ -5692,22 +5692,22 @@
     "The Tannr Gorerod": {
         "id": 2621,
         "Key": "The Tannr Gorerod",
-        "enUS": "The Tannr Gorerod ÿc1[100ED]",
-        "zhTW": "坦納血杖 ÿcUThe Tannr Gorerod ÿc1[100ED]",
-        "zhCN": "皮匠的血刺枪 ÿcUThe Tannr Gorerod ÿc1[100ED]",
-        "sgCN": "坦之血杖 ÿcUThe Tannr Gorerod ÿc1[100ED]",
-        "sgTW": "坦之血杖 ÿcUThe Tannr Gorerod ÿc1[100ED]",
-        "bnCN": "皮匠的血刺枪 ÿcUThe Tannr Gorerod ÿc1[100ED]"
+        "enUS": "The Tannr Gorerod ÿc1[220ED/9LM]",
+        "zhTW": "坦納血杖 ÿcUThe Tannr Gorerod ÿc1[220ED/9LM]",
+        "zhCN": "皮匠的血刺枪 ÿcUThe Tannr Gorerod ÿc1[220ED/9LM]",
+        "sgCN": "坦之血杖 ÿcUThe Tannr Gorerod ÿc1[220ED/9LM]",
+        "sgTW": "坦之血杖 ÿcUThe Tannr Gorerod ÿc1[220ED/9LM]",
+        "bnCN": "皮匠的血刺枪 ÿcUThe Tannr Gorerod ÿc1[220ED/9LM]"
     },
     "Dimoaks Hew": {
         "id": 2622,
         "Key": "Dimoaks Hew",
-        "enUS": "Dimoak's Hew",
-        "zhTW": "迪馬克的砍刀 ÿcUDimoak's Hew",
-        "zhCN": "迪马克的劈斧 ÿcUDimoak's Hew",
-        "sgCN": "迪马克之劈砍 ÿcUDimoak's Hew",
-        "sgTW": "迪馬克之劈砍 ÿcUDimoak's Hew",
-        "bnCN": "迪马克的劈斧 ÿcUDimoak's Hew"
+        "enUS": "Dimoak's Hew ÿc1[150ED]",
+        "zhTW": "迪馬克的砍刀 ÿcUDimoak's Hew ÿc1[150ED]",
+        "zhCN": "迪马克的劈斧 ÿcUDimoak's Hew ÿc1[150ED]",
+        "sgCN": "迪马克之劈砍 ÿcUDimoak's Hew ÿc1[150ED]",
+        "sgTW": "迪馬克之劈砍 ÿcUDimoak's Hew ÿc1[150ED]",
+        "bnCN": "迪马克的劈斧 ÿcUDimoak's Hew ÿc1[150ED]"
     },
     "Steelgoad": {
         "id": 2623,
@@ -5762,22 +5762,22 @@
     "Bane Ash": {
         "id": 2628,
         "Key": "Bane Ash",
-        "enUS": "Bane Ash ÿc1[60ED]",
-        "zhTW": "禍根之灰 ÿcUBane Ash ÿc1[60ED]",
-        "zhCN": "祸根之灰 ÿcUBane Ash ÿc1[60ED]",
-        "sgCN": "祸根之灰 ÿcUBane Ash ÿc1[60ED]",
-        "sgTW": "禍根之灰 ÿcUBane Ash ÿc1[60ED]",
-        "bnCN": "祸根之灰 ÿcUBane Ash ÿc1[60ED]"
+        "enUS": "Bane Ash",
+        "zhTW": "禍根之灰 ÿcUBane Ash",
+        "zhCN": "祸根之灰 ÿcUBane Ash",
+        "sgCN": "祸根之灰 ÿcUBane Ash",
+        "sgTW": "禍根之灰 ÿcUBane Ash",
+        "bnCN": "祸根之灰 ÿcUBane Ash"
     },
     "Serpent Lord": {
         "id": 2629,
         "Key": "Serpent Lord",
-        "enUS": "Serpent Lord ÿc1[40ED]",
-        "zhTW": "海蛇之王 ÿcUSerpent Lord ÿc1[40ED]",
-        "zhCN": "海蛇之王 ÿcUSerpent Lord ÿc1[40ED]",
-        "sgCN": "海蛇之王 ÿcUSerpent Lord ÿc1[40ED]",
-        "sgTW": "海蛇之王 ÿcUSerpent Lord ÿc1[40ED]",
-        "bnCN": "海蛇之王 ÿcUSerpent Lord ÿc1[40ED]"
+        "enUS": "Serpent Lord ÿc1[80ED]",
+        "zhTW": "海蛇之王 ÿcUSerpent Lord ÿc1[80ED]",
+        "zhCN": "海蛇之王 ÿcUSerpent Lord ÿc1[80ED]",
+        "sgCN": "海蛇之王 ÿcUSerpent Lord ÿc1[80ED]",
+        "sgTW": "海蛇之王 ÿcUSerpent Lord ÿc1[80ED]",
+        "bnCN": "海蛇之王 ÿcUSerpent Lord ÿc1[80ED]"
     },
     "Lazarus Spire": {
         "id": 2630,
@@ -5842,12 +5842,12 @@
     "Piercerib": {
         "id": 2636,
         "Key": "Piercerib",
-        "enUS": "Rogue's Bow ÿc1[60ED]",
-        "zhTW": "俠盜之弓 ÿcURogue's Bow ÿc1[60ED]",
-        "zhCN": "游猎之弓 ÿcURogue's Bow ÿc1[60ED]",
-        "sgCN": "萝格之弓 ÿcURogue's Bow ÿc1[60ED]",
-        "sgTW": "蘿格之弓 ÿcURogue's Bow ÿc1[60ED]",
-        "bnCN": "游猎之弓 ÿcURogue's Bow ÿc1[60ED]"
+        "enUS": "Rogue's Bow ÿc1[60ED/3 Fire Arrow|3 Cold Arrow]",
+        "zhTW": "俠盜之弓 ÿcURogue's Bow ÿc1[60ED/3火焰箭|3冰霜箭]",
+        "zhCN": "游猎之弓 ÿcURogue's Bow ÿc1[60ED/3火焰箭|3冰霜箭]",
+        "sgCN": "萝格之弓 ÿcURogue's Bow ÿc1[60ED/3火焰箭|3冰霜箭]",
+        "sgTW": "蘿格之弓 ÿcURogue's Bow ÿc1[60ED/3火焰箭|3冰霜箭]",
+        "bnCN": "游猎之弓 ÿcURogue's Bow ÿc1[60ED/3火焰箭|3冰霜箭]"
     },
     "Pullspite": {
         "id": 2637,
@@ -6142,12 +6142,12 @@
     "Victors Silk": {
         "id": 2666,
         "Key": "Victors Silk",
-        "enUS": "Silks of the Victor ÿc1[120ED]",
-        "zhTW": "勝利者的絲綢 ÿcUSilks of the Victor ÿc1[120ED]",
-        "zhCN": "胜者的丝绸 ÿcUSilks of the Victor ÿc1[120ED]",
-        "sgCN": "胜利者之丝绸 ÿcUSilks of the Victor ÿc1[120ED]",
-        "sgTW": "勝利者之絲綢 ÿcUSilks of the Victor ÿc1[120ED]",
-        "bnCN": "胜者的丝绸 ÿcUSilks of the Victor ÿc1[120ED]"
+        "enUS": "Silks of the Victor ÿc1[100ED/120EDef]",
+        "zhTW": "勝利者的絲綢 ÿcUSilks of the Victor ÿc1[100ED/120EDef]",
+        "zhCN": "胜者的丝绸 ÿcUSilks of the Victor ÿc1[100ED/120EDef]",
+        "sgCN": "胜利者之丝绸 ÿcUSilks of the Victor ÿc1[100ED/120EDef]",
+        "sgTW": "勝利者之絲綢 ÿcUSilks of the Victor ÿc1[100ED/120EDef]",
+        "bnCN": "胜者的丝绸 ÿcUSilks of the Victor ÿc1[100ED/120EDef]"
     },
     "Heavenly Garb": {
         "id": 2667,
@@ -10012,12 +10012,12 @@
     "Coldkill": {
         "id": 21286,
         "Key": "Coldkill",
-        "enUS": "Coldkill ÿc1[190ED]",
-        "zhTW": "冷殺 ÿcUColdkill ÿc1[190ED]",
-        "zhCN": "冰殛 ÿcUColdkill ÿc1[190ED]",
-        "sgCN": "冷杀 ÿcUColdkill ÿc1[190ED]",
-        "sgTW": "冷殺 ÿcUColdkill ÿc1[190ED]",
-        "bnCN": "冰殛 ÿcUColdkill ÿc1[190ED]"
+        "enUS": "Coldkill ÿc1[100CD/200ED]",
+        "zhTW": "冷殺 ÿcUColdkill ÿc1[100CD/200ED]",
+        "zhCN": "冰殛 ÿcUColdkill ÿc1[100CD/200ED]",
+        "sgCN": "冷杀 ÿcUColdkill ÿc1[100CD/200ED]",
+        "sgTW": "冷殺 ÿcUColdkill ÿc1[100CD/200ED]",
+        "bnCN": "冰殛 ÿcUColdkill ÿc1[100CD/200ED]"
     },
     "Butchers Cleaver": {
         "id": 21287,
@@ -10252,12 +10252,12 @@
     "Earthshaker": {
         "id": 21310,
         "Key": "Earthshaker",
-        "enUS": "Earthshaker",
-        "zhTW": "震地者 ÿcUEarthshaker",
-        "zhCN": "震地者 ÿcUEarthshaker",
-        "sgCN": "撼地者 ÿcUEarthshaker",
-        "sgTW": "撼地者 ÿcUEarthshaker",
-        "bnCN": "震地者 ÿcUEarthshaker"
+        "enUS": "Earthshaker ÿc1[5 Fire Claws]",
+        "zhTW": "震地者 ÿcUEarthshaker ÿc1[5烈焰爪擊]",
+        "zhCN": "震地者 ÿcUEarthshaker ÿc1[5焰爪]",
+        "sgCN": "撼地者 ÿcUEarthshaker ÿc1[5焰爪]",
+        "sgTW": "撼地者 ÿcUEarthshaker ÿc1[5烈焰爪擊]",
+        "bnCN": "震地者 ÿcUEarthshaker ÿc1[5焰爪]"
     },
     "Bloodtree Stump": {
         "id": 21311,
@@ -10412,12 +10412,12 @@
     "Swordguard": {
         "id": 21326,
         "Key": "Swordguard",
-        "enUS": "Swordguard ÿc1[180ED/20RES]",
-        "zhTW": "劍衛 ÿcUSwordguard ÿc1[180ED/20RES]",
-        "zhCN": "卫剑 ÿcUSwordguard ÿc1[180ED/20RES]",
-        "sgCN": "剑卫 ÿcUSwordguard ÿc1[180ED/20RES]",
-        "sgTW": "劍衛 ÿcUSwordguard ÿc1[180ED/20RES]",
-        "bnCN": "卫剑 ÿcUSwordguard ÿc1[180ED/20RES]"
+        "enUS": "Swordguard ÿc1[230ED/30RES/Life Rep 15/25ATD]",
+        "zhTW": "劍衛 ÿcUSwordguard ÿc1[230ED/30RES/生命回復 15/25ATD]",
+        "zhCN": "卫剑 ÿcUSwordguard ÿc1[230ED/30RES/补充生命 15/25ATD]",
+        "sgCN": "剑卫 ÿcUSwordguard ÿc1[230ED/30RES/补充生命 15/25ATD]",
+        "sgTW": "劍衛 ÿcUSwordguard ÿc1[230ED/30RES/生命回復 15/25ATD]",
+        "bnCN": "卫剑 ÿcUSwordguard ÿc1[230ED/30RES/补充生命 15/25ATD]"
     },
     "Spineripper": {
         "id": 21327,
@@ -10462,12 +10462,12 @@
     "The Impaler": {
         "id": 21331,
         "Key": "The Impaler",
-        "enUS": "The Impaler ÿc1[170ED]",
-        "zhTW": "刺穿者 ÿcUThe Impaler ÿc1[170ED]",
-        "zhCN": "洞穿者 ÿcUThe Impaler ÿc1[170ED]",
-        "sgCN": "穿刺者 ÿcUThe Impaler ÿc1[170ED]",
-        "sgTW": "穿刺者 ÿcUThe Impaler ÿc1[170ED]",
-        "bnCN": "穿刺者 ÿcUThe Impaler ÿc1[170ED]"
+        "enUS": "The Impaler ÿc1[240ED]",
+        "zhTW": "刺穿者 ÿcUThe Impaler ÿc1[240ED]",
+        "zhCN": "洞穿者 ÿcUThe Impaler ÿc1[240ED]",
+        "sgCN": "穿刺者 ÿcUThe Impaler ÿc1[240ED]",
+        "sgTW": "穿刺者 ÿcUThe Impaler ÿc1[240ED]",
+        "bnCN": "穿刺者 ÿcUThe Impaler ÿc1[240ED]"
     },
     "Kelpie Snare": {
         "id": 21332,
@@ -10562,12 +10562,12 @@
     "Grim's Burning Dead": {
         "id": 21341,
         "Key": "Grim's Burning Dead",
-        "enUS": "Grim's Burning Dead ÿc1[180ED/250AR]",
-        "zhTW": "懼焰亡靈 ÿcUGrim's Burning Dead ÿc1[180ED/250AR]",
-        "zhCN": "格里姆的烈焰亡灵 ÿcUGrim's Burning Dead ÿc1[180ED/250AR]",
-        "sgCN": "惊怖焰亡灵 ÿcUGrim's Burning Dead ÿc1[180ED/250AR]",
-        "sgTW": "驚怖焰亡靈 ÿcUGrim's Burning Dead ÿc1[180ED/250AR]",
-        "bnCN": "格里姆的烈焰亡灵 ÿcUGrim's Burning Dead ÿc1[180ED/250AR]"
+        "enUS": "Grim's Burning Dead ÿc1[180ED/250AR/5 Fire Golem]",
+        "zhTW": "懼焰亡靈 ÿcUGrim's Burning Dead ÿc1[180ED/250AR/5 火焰魔像]",
+        "zhCN": "格里姆的烈焰亡灵 ÿcUGrim's Burning Dead ÿc1[180ED/250AR/5 火焰傀儡]",
+        "sgCN": "惊怖焰亡灵 ÿcUGrim's Burning Dead ÿc1[180ED/250AR/5 火焰傀儡]",
+        "sgTW": "驚怖焰亡靈 ÿcUGrim's Burning Dead ÿc1[180ED/250AR/5 火焰魔像]",
+        "bnCN": "格里姆的烈焰亡灵 ÿcUGrim's Burning Dead ÿc1[180ED/250AR/5 火焰傀儡]"
     },
     "Ribcracker": {
         "id": 21342,
@@ -11242,12 +11242,12 @@
     "Executioner's Justice": {
         "id": 21410,
         "Key": "Executioner's Justice",
-        "enUS": "Executioner's Justice ÿc1[290ED]",
-        "zhTW": "劊子手的裁決 ÿcUExecutioner's Justice ÿc1[290ED]",
-        "zhCN": "行刑者的裁决 ÿcUExecutioner's Justice ÿc1[290ED]",
-        "sgCN": "刽子手的裁决 ÿcUExecutioner's Justice ÿc1[290ED]",
-        "sgTW": "劊子手的裁決 ÿcUExecutioner's Justice ÿc1[290ED]",
-        "bnCN": "行刑者的裁决 ÿcUExecutioner's Justice ÿc1[290ED]"
+        "enUS": "Executioner's Justice ÿc1[300ED]",
+        "zhTW": "劊子手的裁決 ÿcUExecutioner's Justice ÿc1[300ED]",
+        "zhCN": "行刑者的裁决 ÿcUExecutioner's Justice ÿc1[300ED]",
+        "sgCN": "刽子手的裁决 ÿcUExecutioner's Justice ÿc1[300ED]",
+        "sgTW": "劊子手的裁決 ÿcUExecutioner's Justice ÿc1[300ED]",
+        "bnCN": "行刑者的裁决 ÿcUExecutioner's Justice ÿc1[300ED]"
     },
     "Wallace's Tear": {
         "id": 21411,
@@ -11393,11 +11393,11 @@
         "id": 21425,
         "Key": "Demonhorn's Edge",
         "enUS": "Demonhorn's Edge ÿc1[3/3/3/6LL/160ED/77ATD]",
-        "zhTW": "惡魔角尖 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77反傷]",
-        "zhCN": "恶魔角锋 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77反伤]",
-        "sgCN": "恶魔号角的边缘 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77反伤]",
-        "sgTW": "惡魔號角的邊緣 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77反傷]",
-        "bnCN": "恶魔角锋 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77反伤]"
+        "zhTW": "惡魔角尖 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77ATD]",
+        "zhCN": "恶魔角锋 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77ATD]",
+        "sgCN": "恶魔号角的边缘 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77ATD]",
+        "sgTW": "惡魔號角的邊緣 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77ATD]",
+        "bnCN": "恶魔角锋 ÿcUDemonhorn's Edge ÿc1[3/3/3/6LL/160ED/77ATD]"
     },
     "The Ensanguinator": {
         "id": 21426,
@@ -13382,12 +13382,12 @@
     "Veil of Steel": {
         "id": 21626,
         "Key": "Veil of Steel",
-        "enUS": "Veil of Steel",
-        "zhTW": "鋼鐵面紗 ÿcUVeil of Steel",
-        "zhCN": "钢铁面纱 ÿcUVeil of Steel",
-        "sgCN": "钢铁面纱 ÿcUVeil of Steel",
-        "sgTW": "鋼鐵面紗 ÿcUVeil of Steel",
-        "bnCN": "钢铁面纱 ÿcUVeil of Steel"
+        "enUS": "Veil of Steel ÿc1[25DR/40MR]",
+        "zhTW": "鋼鐵面紗 ÿcUVeil of Steel ÿc1[25DR/40MR]",
+        "zhCN": "钢铁面纱 ÿcUVeil of Steel ÿc1[25DR/40MR]",
+        "sgCN": "钢铁面纱 ÿcUVeil of Steel ÿc1[25DR/40MR]",
+        "sgTW": "鋼鐵面紗 ÿcUVeil of Steel ÿc1[25DR/40MR]",
+        "bnCN": "钢铁面纱 ÿcUVeil of Steel ÿc1[25DR/40MR]"
     },
     "Harlequin Crest": {
         "id": 21627,
@@ -13532,12 +13532,12 @@
     "Ethereal Edge": {
         "id": 21641,
         "Key": "Ethereal Edge",
-        "enUS": "Ethereal Edge ÿc1[180ED/350AR/200DTD/12FA/10DLK]",
-        "zhTW": "無形之刃 ÿcUEthereal Edge ÿc1[180ED/350AR/200DTD/12FA/10DLK]",
-        "zhCN": "无形之锋 ÿcUEthereal Edge ÿc1[180ED/350AR/200DTD/12FA/10DLK]",
-        "sgCN": "永恒边界 ÿcUEthereal Edge ÿc1[180ED/350AR/200DTD/12FA/10DLK]",
-        "sgTW": "永恆邊界 ÿcUEthereal Edge ÿc1[180ED/350AR/200DTD/12FA/10DLK]",
-        "bnCN": "无形之锋 ÿcUEthereal Edge ÿc1[180ED/350AR/200DTD/12FA/10DLK]"
+        "enUS": "Ethereal Edge ÿc1[260ED/350AR/200DTD/12FA/10DLK]",
+        "zhTW": "無形之刃 ÿcUEthereal Edge ÿc1[260ED/350AR/200DTD/12FA/10DLK]",
+        "zhCN": "无形之锋 ÿcUEthereal Edge ÿc1[260ED/350AR/200DTD/12FA/10DLK]",
+        "sgCN": "永恒边界 ÿcUEthereal Edge ÿc1[260ED/350AR/200DTD/12FA/10DLK]",
+        "sgTW": "永恆邊界 ÿcUEthereal Edge ÿc1[260ED/350AR/200DTD/12FA/10DLK]",
+        "bnCN": "无形之锋 ÿcUEthereal Edge ÿc1[260ED/350AR/200DTD/12FA/10DLK]"
     },
     "Wizardspike": {
         "id": 21642,

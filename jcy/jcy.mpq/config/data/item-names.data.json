@@ -11604,15 +11604,15 @@
     "Isenhart's Armory": {
         "enUS": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         }
     },
     "Vidala's Rig": {
@@ -11730,15 +11730,15 @@
     "Angelical Raiment": {
         "enUS": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         }
     },
     "Arctic Gear": {
@@ -11940,15 +11940,15 @@
     "Gravenspine": {
         "enUS": {
             "max": "50Mana",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "50Mana",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "50Mana",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         }
     },
     "Umes Lament": {
@@ -12191,16 +12191,16 @@
     },
     "Griswolds Edge": {
         "enUS": {
-            "max": "120ED/12-25FD",
-            "mark": ""
+            "max": "160ED/12-25FD",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "120ED/12-25FD",
-            "mark": ""
+            "max": "160ED/12-25FD",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "120ED/12-25FD",
-            "mark": ""
+            "max": "160ED/12-25FD",
+            "mark": "v3.4 upgrade"
         }
     },
     "Hellplague": {
@@ -12429,30 +12429,30 @@
     },
     "The Tannr Gorerod": {
         "enUS": {
-            "max": "100ED",
-            "mark": ""
+            "max": "220ED/9LM",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "100ED",
-            "mark": ""
+            "max": "220ED/9LM",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "100ED",
-            "mark": ""
+            "max": "220ED/9LM",
+            "mark": "v3.4 upgrade"
         }
     },
     "Dimoaks Hew": {
         "enUS": {
-            "max": "",
-            "mark": ""
+            "max": "150ED",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "",
-            "mark": ""
+            "max": "150ED",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "",
-            "mark": ""
+            "max": "150ED",
+            "mark": "v3.4 upgrade"
         }
     },
     "Steelgoad": {
@@ -12486,15 +12486,15 @@
     "The Battlebranch": {
         "enUS": {
             "max": "70ED/100AR",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "70ED/100AR",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "70ED/100AR",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         }
     },
     "Woestave": {
@@ -12514,43 +12514,43 @@
     "The Grim Reaper": {
         "enUS": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         }
     },
     "Bane Ash": {
         "enUS": {
-            "max": "60ED",
-            "mark": ""
+            "max": "",
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
-            "max": "60ED",
-            "mark": ""
+            "max": "",
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
-            "max": "60ED",
-            "mark": ""
+            "max": "",
+            "mark": "v3.3 upgrade"
         }
     },
     "Serpent Lord": {
         "enUS": {
-            "max": "40ED",
-            "mark": ""
+            "max": "80ED",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "40ED",
-            "mark": ""
+            "max": "80ED",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "40ED",
-            "mark": ""
+            "max": "80ED",
+            "mark": "v3.4 upgrade"
         }
     },
     "Lazarus Spire": {
@@ -12570,15 +12570,15 @@
     "The Salamander": {
         "enUS": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         }
     },
     "The Iron Jang Bong": {
@@ -12598,15 +12598,15 @@
     "Pluckeye": {
         "enUS": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         }
     },
     "Witherstring": {
@@ -12639,16 +12639,16 @@
     },
     "Piercerib": {
         "enUS": {
-            "max": "60ED",
-            "mark": ""
+            "max": "60ED/3 Fire Arrow|3 Cold Arrow",
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
-            "max": "60ED",
-            "mark": ""
+            "max": "60ED/3火焰箭|3冰霜箭",
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
-            "max": "60ED",
-            "mark": ""
+            "max": "60ED/3火焰箭|3冰霜箭",
+            "mark": "v3.3 upgrade"
         }
     },
     "Pullspite": {
@@ -12892,15 +12892,15 @@
     "Blinkbats Form": {
         "enUS": {
             "max": "DEF42",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "防御42",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "防禦42",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         }
     },
     "The Centurion": {
@@ -13059,16 +13059,16 @@
     },
     "Victors Silk": {
         "enUS": {
-            "max": "120ED",
-            "mark": ""
+            "max": "100ED/120EDef",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "120ED",
-            "mark": ""
+            "max": "100ED/120EDef",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "120ED",
-            "mark": ""
+            "max": "100ED/120EDef",
+            "mark": "v3.4 upgrade"
         }
     },
     "Heavenly Garb": {
@@ -13186,15 +13186,15 @@
     "The Ward": {
         "enUS": {
             "max": "50RES",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "50RES",
-            "mark": "看点高抗性，非资里常用"
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "50RES",
-            "mark": "看點高抗性，非資里常用"
+            "mark": "v3.3 upgrade"
         }
     },
     "The Hand of Broc": {
@@ -13466,15 +13466,15 @@
     "Manald Heal": {
         "enUS": {
             "max": "7LM/8REP",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "7LM/8REP",
-            "mark": "实在缺偷法的用它"
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "7LM/8REP",
-            "mark": "實在缺偷法的用它"
+            "mark": "v3.3 upgrade"
         }
     },
     "The Stone of Jordan": {
@@ -13704,57 +13704,57 @@
     "Isenhart's Horns": {
         "enUS": {
             "max": "DEF26",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
             "max": "防御26",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
             "max": "防禦26",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         }
     },
     "Isenhart's Case": {
         "enUS": {
             "max": "BaseDEF68",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
             "max": "基本防御68",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
             "max": "基本防禦68",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         }
     },
     "Isenhart's Parry": {
         "enUS": {
             "max": "DEF75",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
             "max": "防御75",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
             "max": "防禦75",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         }
     },
     "Isenhart's Lightbrand": {
         "enUS": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
             "max": "",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         }
     },
     "Vidala's Snare": {
@@ -14222,29 +14222,29 @@
     "Angelic Sickle": {
         "enUS": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         }
     },
     "Angelic Mantle": {
         "enUS": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         }
     },
     "Angelic Halo": {
@@ -14417,16 +14417,16 @@
     },
     "Coldkill": {
         "enUS": {
-            "max": "190ED",
-            "mark": ""
+            "max": "100CD/200ED",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "190ED",
-            "mark": ""
+            "max": "100CD/200ED",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "190ED",
-            "mark": ""
+            "max": "100CD/200ED",
+            "mark": "v3.4 upgrade"
         }
     },
     "Butchers Cleaver": {
@@ -14753,16 +14753,16 @@
     },
     "Earthshaker": {
         "enUS": {
-            "max": "",
-            "mark": ""
+            "max": "5 Fire Claws",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "",
-            "mark": ""
+            "max": "5焰爪",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "",
-            "mark": ""
+            "max": "5烈焰爪擊",
+            "mark": "v3.4 upgrade"
         }
     },
     "Bloodtree Stump": {
@@ -14796,15 +14796,15 @@
     "Bloodletter": {
         "enUS": {
             "max": "3Whirlwind/4Blade Mastery",
-            "mark": ""
+            "mark": "v3.3 upgrade"
         },
         "zhCN": {
             "max": "3旋风/4支配长剑",
-            "mark": "破财剑"
+            "mark": "v3.3 upgrade"
         },
         "zhTW": {
             "max": "3旋風/4支配長劍",
-            "mark": "破財劍"
+            "mark": "v3.3 upgrade"
         }
     },
     "Coldsteal Eye": {
@@ -14893,16 +14893,16 @@
     },
     "The Atlantien": {
         "enUS": {
-            "max": "",
-            "mark": ""
+            "max": "300ED/125AR/5 Zeal",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "",
-            "mark": ""
+            "max": "300ED/125AR/5热忱",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "",
-            "mark": ""
+            "max": "300ED/125AR/5熱忱打擊",
+            "mark": "v3.4 upgrade"
         }
     },
     "Crainte Vomir": {
@@ -14977,16 +14977,16 @@
     },
     "Swordguard": {
         "enUS": {
-            "max": "180ED/20RES",
-            "mark": ""
+            "max": "230ED/30RES/Life Rep 15/25ATD",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "180ED/20RES",
-            "mark": ""
+            "max": "230ED/30RES/补充生命 15/25ATD",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "180ED/20RES",
-            "mark": ""
+            "max": "230ED/30RES/生命回復 15/25ATD",
+            "mark": "v3.4 upgrade"
         }
     },
     "Spineripper": {
@@ -15047,16 +15047,16 @@
     },
     "The Impaler": {
         "enUS": {
-            "max": "170ED",
-            "mark": ""
+            "max": "240ED",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "170ED",
-            "mark": ""
+            "max": "240ED",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "170ED",
-            "mark": ""
+            "max": "240ED",
+            "mark": "v3.4 upgrade"
         }
     },
     "Kelpie Snare": {
@@ -15187,16 +15187,16 @@
     },
     "Grim's Burning Dead": {
         "enUS": {
-            "max": "180ED/250AR",
-            "mark": ""
+            "max": "180ED/250AR/5 Fire Golem",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "180ED/250AR",
-            "mark": "别以为加了NEC技能就是他用的"
+            "max": "180ED/250AR/5 火焰傀儡",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "180ED/250AR",
-            "mark": "別以爲加了NEC技能就是他用的"
+            "max": "180ED/250AR/5 火焰魔像",
+            "mark": "v3.4 upgrade"
         }
     },
     "Ribcracker": {
@@ -15398,15 +15398,15 @@
     "Lavagout": {
         "enUS": {
             "max": "200EDef",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
             "max": "200EDef",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
             "max": "200EDef",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         }
     },
     "Venom Grip": {
@@ -16139,16 +16139,16 @@
     },
     "Executioner's Justice": {
         "enUS": {
-            "max": "290ED",
-            "mark": ""
+            "max": "300ED",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "290ED",
-            "mark": "20大之一，收藏"
+            "max": "300ED",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "290ED",
-            "mark": "20大之一，收藏"
+            "max": "300ED",
+            "mark": "v3.4 upgrade"
         }
     },
     "Wallace's Tear": {
@@ -16350,15 +16350,15 @@
     "Demonhorn's Edge": {
         "enUS": {
             "max": "3/3/3/6LL/160ED/77ATD",
-            "mark": ""
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "3/3/3/6LL/160ED/77反伤",
-            "mark": ""
+            "max": "3/3/3/6LL/160ED/77ATD",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "3/3/3/6LL/160ED/77反傷",
-            "mark": ""
+            "max": "3/3/3/6LL/160ED/77ATD",
+            "mark": "v3.4 upgrade"
         }
     },
     "The Ensanguinator": {
@@ -19135,16 +19135,16 @@
     },
     "Veil of Steel": {
         "enUS": {
-            "max": "",
-            "mark": ""
+            "max": "25DR/40MR",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "",
-            "mark": "冰头弟弟，同样也是秀人品失败的产物。收藏"
+            "max": "25DR/40MR",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "",
-            "mark": "冰頭弟弟，可收藏"
+            "max": "25DR/40MR",
+            "mark": "v3.4 upgrade"
         }
     },
     "Harlequin Crest": {
@@ -19345,16 +19345,16 @@
     },
     "Ethereal Edge": {
         "enUS": {
-            "max": "180ED/350AR/200DTD/12FA/10DLK",
-            "mark": ""
+            "max": "260ED/350AR/200DTD/12FA/10DLK",
+            "mark": "v3.4 upgrade"
         },
         "zhCN": {
-            "max": "180ED/350AR/200DTD/12FA/10DLK",
-            "mark": "真的没用"
+            "max": "260ED/350AR/200DTD/12FA/10DLK",
+            "mark": "v3.4 upgrade"
         },
         "zhTW": {
-            "max": "180ED/350AR/200DTD/12FA/10DLK",
-            "mark": "真的沒用"
+            "max": "260ED/350AR/200DTD/12FA/10DLK",
+            "mark": "v3.4 upgrade"
         }
     },
     "Wizardspike": {
