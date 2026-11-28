@@ -1503,6 +1503,8 @@ class Function(Enum):
     LOCAL_DIABLO_CLONE_ADD_PROGRESS = "LocalDiabloCloneAddProgress"
     LOCAL_HERALD_ADD_LEVEL = "LocalHeraldAddLevel"
     OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT = "ObjectsIceCaveEvilUrnAddLight"
+    SHRINE_EXPERIENCE_EXTRA = "ShrineExperienceExtra"
+    SHRINE_GEM_EXTRA = "ShrineGemExtra"
     SPRITE_CUBE_TRANSPARENT = "SpriteCubeTransparent"
     TEXTURES_CORNER_SHADOW = "TexturesCornerShadow"
 

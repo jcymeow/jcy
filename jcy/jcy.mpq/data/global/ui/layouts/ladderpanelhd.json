@@ -9,8 +9,7 @@
             "height": 1225
         },
         "anchor": {
-            "x": 0.325,
-            "y": 0.04
+            "x": 0.5
         },
         "numLadderEntriesPerPage": 12,
         "defaultCharacterNameColor": "$FontColorWhite",

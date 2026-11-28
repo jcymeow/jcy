@@ -195,7 +195,7 @@ class FileOperations:
     def common_modify_excel(self, file, key, records):
         """公共方法 修改Excel"""
         # file 目标excel文件路径 从data开始
-        # key 目标excel文件主键 (确定行)
+        # key 目标excel文件主键 (确定列)
         # records 修改对象 (确定列和newValue)
 
         count = 0
@@ -2897,11 +2897,6 @@ class FileOperations:
             "6": [
                 r"data/global/ui/layouts/vendorpanellayouthd.json",
             ],
-            # 经验祭坛特效标识
-            "7":[
-                r"data/global/excel/shrines.txt",
-                r"data/hd/overlays/common/shrine_experience.json",
-            ],
         }
 
         funcs = []
@@ -4454,6 +4449,63 @@ class FileOperations:
         summary = [sum(column) for column in zip(*funcs)]
         return summary
 
+
+    def switch_shrine_exprience(self, value):
+        """祭坛.经验祭坛.扩展(增加黑色光圈, 巴尔环)"""
+
+        count = 0
+        total = 1
+
+        try:
+            switch = str(value) == "1"
+            # 开关经验祭坛模型文件
+            _files = [
+                r"data/hd/overlays/common/shrine_experience.json",
+            ]
+            return self.common_rename(_files, switch)
+        except Exception as e:
+            print(e)
+            return count, total
+
+
+    def switch_shrine_gem(self, value):
+        """祭坛.宝石祭坛.扩展(增加黑色光圈, 语音提示, 巴尔环, 宝石标记)"""
+
+        count = 0
+        total = 3
+
+        try:
+            funcs = []
+            switch = str(value) == "1"
+
+            # 开关使用耐力祭坛模型表示宝石祭坛
+            excel = r"data/global/excel/shrines.txt"
+            keyword = "Name"
+            if switch:
+                records = {
+                    "Stamina Shrine": {"Code": 0},
+                    "Gem Shrine": {"Code": 14}
+                }
+            else:
+                records = {
+                    "Stamina Shrine": {"Code": 14},
+                    "Gem Shrine": {"Code": 18}
+                }
+            funcs.append(self.common_modify_excel(file=excel, key=keyword, records=records))
+
+            # 开关耐力祭坛模型文件
+            _files = [
+                r"data/hd/overlays/common/shrine_stamina.json",
+            ]
+            funcs.append(self.common_rename(_files, switch))
+
+            results = [f for f in funcs]
+            summary = tuple(sum(values) for values in zip(*results))       
+            return summary
+        except Exception as e:
+            print(e)
+            return count, total
+    
 
     def switch_cube_transparent(self, value):
         """精灵图.迷你盒子.透明化"""

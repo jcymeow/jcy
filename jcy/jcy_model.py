@@ -164,7 +164,6 @@ class FeatureConfig:
                                 "3": "更大的好友菜单",
                                 "4": "画面变亮",
                                 "6": "左键快速购买",
-                                "7": "开启祭坛特效",
                             }
                         },
                         {
@@ -878,6 +877,20 @@ class FeatureConfig:
                             "category": "对象",
                             "target": "Act5邪龛",
                             "event": "增加光照效果"
+                        },
+                        {
+                            "fid": Function.SHRINE_EXPERIENCE_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "祭坛",
+                            "target": "经验祭坛",
+                            "event": "扩展(增加黑色光圈, 巴尔环)"
+                        },
+                        {
+                            "fid": Function.SHRINE_GEM_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "祭坛",
+                            "target": "宝石祭坛",
+                            "event": "扩展(增加黑色光圈, 语音提示, 巴尔环, 宝石标记)"
                         },
                         {
                             "fid": Function.SPRITE_CUBE_TRANSPARENT.value,

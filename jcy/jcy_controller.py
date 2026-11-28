@@ -325,6 +325,10 @@ class FeatureController:
             Function.LAYOUTS_MAINMENU_EXTRA.value: self.file_operations.switch_mainmenu_extra,
             # 布局.队伍.展示等级/职业/位置
             Function.LAYOUTS_PARTY_INFO_EXTRA.value: self.file_operations.switch_party_extra,
+            # 祭坛.经验祭坛.扩展(增加黑色光圈, 巴尔环)
+            Function.SHRINE_EXPERIENCE_EXTRA.value: self.file_operations.switch_shrine_exprience,
+            # 祭坛.宝石祭坛.扩展(增加黑色光圈, 语音提示, 巴尔环, 宝石标记)
+            Function.SHRINE_GEM_EXTRA.value: self.file_operations.switch_shrine_gem,
             # 精灵图.迷你盒子.透明化
             Function.SPRITE_CUBE_TRANSPARENT.value: self.file_operations.switch_cube_transparent,
             # 对象.Act5邪龛.增加光照效果
