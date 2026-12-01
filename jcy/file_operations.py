@@ -4103,19 +4103,6 @@ class FileOperations:
         return self.common_rename(_files, switch)
 
 
-    def switch_arcane_pointer(self, value):
-        """环境.A2秘法圣殿.添加方向指引"""
-        _files = [
-            r"data/hd/env/preset/act2/arcane/sanctew.json",
-            r"data/hd/env/preset/act2/arcane/sanctew1.json",
-            r"data/hd/env/preset/act2/arcane/sanctew2.json",
-            r"data/hd/env/preset/act2/arcane/sanctew3.json",
-            r"data/hd/env/preset/act2/arcane/sanctnsew4.json",
-        ]
-        switch = str(value) == "1"
-        return self.common_rename(_files, switch)
-
-
     def switch_hate_durance_pointer(self, value):
         """环境.A3憎恨囚牢.添加方向指引"""
         _files = [

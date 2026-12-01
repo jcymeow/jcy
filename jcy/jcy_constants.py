@@ -100,6 +100,7 @@ class Assets(Enum):
     CJW = "CJW"
     AUTOMAP = "Automap"
     SPRITE = "Sprite"
+    ARCANE = "Arcane"
     AMA = "Ama"
     SOR = "Sor"
     NEC = "Nec"
@@ -1485,7 +1486,6 @@ class Function(Enum):
     ITEM_FILTER = "ItemFilter"
 
     # Switch 
-    ENV_ARCANE_ADD_POINTER = "EnvArcaneAddPointer"
     ENV_TOWER_CELLAR_ADD_POINTER = "EnvTowerCellarAddPointer"
     ENV_TOMB_ADD_POINTER = "EnvTombAddPointer"
     ENV_HATE_DURANCE_ADD_POINTER = "EnvHateDuranceAddPointer"
