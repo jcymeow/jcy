@@ -1486,6 +1486,7 @@ class Function(Enum):
 
     # Switch 
     ANIMATION_CHARACTER_REMAINS_ADD_POINTER = "AnimationCharacterRemainsAddPointer"
+    ENV_ARCANE_ADD_POINTER = "EnvArcaneAddPointer"
     ENV_TOWER_CELLAR_ADD_POINTER = "EnvTowerCellarAddPointer"
     ENV_TOMB_ADD_POINTER = "EnvTombAddPointer"
     ENV_HATE_DURANCE_ADD_POINTER = "EnvHateDuranceAddPointer"

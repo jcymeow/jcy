@@ -774,6 +774,13 @@ class FeatureConfig:
                             "event": "添加方向指引"
                         },
                         {
+                            "fid": Function.ENV_ARCANE_ADD_POINTER.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "A2秘法圣殿",
+                            "event": "添加方向指引"
+                        },
+                        {
                             "fid": Function.ENV_HATE_DURANCE_ADD_POINTER.value,
                             "type": SWITCH,
                             "category": "环境",
