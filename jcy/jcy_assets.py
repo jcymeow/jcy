@@ -5701,7 +5701,7 @@ ASSETS = [
     # 刺客(1600, 1700)
     {
         "id": 1601,
-        "name": "ASN_皮肤_1",
+        "name": "刺客_皮肤_1",
         "type": Assets.ASN.value,
         "author": "성전사는악운",
         "description": "黑色兜帽",
@@ -5780,6 +5780,46 @@ ASSETS = [
                 "data/hd/items/armor/helmet/wormskull.json",
         ]
     },
+    {
+        "id": 1602,
+        "name": "刺客_皮肤_2",
+        "type": Assets.ASN.value,
+        "author": "풍선",
+        "description": "刺客-瓦莉拉(魔兽)",
+        "source": "https://www.inven.co.kr/board/diablo2/5842/8722",
+        "url": "https://gitee.com/jcymeow/jcymod_d2r_assets/releases/download/v1.6.8/1602.zip",
+        "file": "1602.zip",
+        "image": "https://gitee.com/jcymeow/jcymod_d2r_assets/raw/master/release/1602.png",
+        "size": 26141073,
+        "md5": "9889C24C0E73D4DA87160881F40542A1",
+        "APPLY_METHOD": [],
+        "REMOVE_METHOD": [],
+        "list": [
+            "data/hd/character/player/assassin/animation/combined.animations",
+            "data/hd/character/player/assassin/animation/combined.timelines",
+            "data/hd/character/player/assassin/assassin_state_machine.json",
+            "data/hd/character/player/assassin/skeleton/assassin.skeleton",
+            "data/hd/character/player/assassin/textures/valeera/albedo.texture",
+            "data/hd/character/player/assassin/textures/valeera/blade_orm.texture",
+            "data/hd/character/player/assassin/textures/valeera/dagger_emissive.texture",
+            "data/hd/character/player/assassin/textures/valeera/emissive_orm.texture",
+            "data/hd/character/player/assassin/textures/valeera/iris_emissive.texture",
+            "data/hd/character/player/assassin/textures/valeera/iris_orm.texture",
+            "data/hd/character/player/assassin/textures/valeera/mask.texture",
+            "data/hd/character/player/assassin/textures/valeera/normal.texture",
+            "data/hd/character/player/assassin/textures/valeera/orm_0.texture",
+            "data/hd/character/player/assassin/textures/valeera/skin_orm.texture",
+            "data/hd/character/player/assassin/textures/valeera/skin_thickness.texture",
+            "data/hd/character/player/assassin/textures/valeera/thickness.texture",
+            "data/hd/character/player/assassin/torso_lit_lod0.model",
+            "data/hd/character/player/assassin/torso_lit_lod1.model",
+            "data/hd/character/player/assassin/torso_lit_lod2.model",
+            "data/hd/character/player/assassin/torso_lit_lod3.model",
+            "data/hd/character/player/assassin/torso_lit_lod4.model",
+            "data/hd/character/player/assassin.frontend",
+            "data/hd/character/player/assassin.json"
+        ]
+    },    
     # 术士(1700, 1800)
     {
         "id": 1701,
