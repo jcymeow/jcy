@@ -1490,12 +1490,12 @@
     },
     "JcyVersion": {
         "Key": "JcyVersion",
-        "enUS": "v1.6.8",
-        "zhTW": "v1.6.8",
-        "sgTW": "v1.6.8",
-        "zhCN": "v1.6.8",
-        "sgCN": "v1.6.8",
-        "bnCN": "v1.6.8"
+        "enUS": "v1.6.8.1",
+        "zhTW": "v1.6.8.1",
+        "sgTW": "v1.6.8.1",
+        "zhCN": "v1.6.8.1",
+        "sgCN": "v1.6.8.1",
+        "bnCN": "v1.6.8.1"
     },
     "JcyReleaseDate": {
         "Key": "JcyReleaseDate",
