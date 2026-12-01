@@ -3700,7 +3700,7 @@ ASSETS = [
     # 亚马逊(1000, 1100)
     {
         "id": 1001,
-        "name": "AMA_皮肤_1",
+        "name": "亚马逊_皮肤_1",
         "type": Assets.AMA.value,
         "author": "안젤라1",
         "description": "希尔瓦娜斯·风行者",
@@ -4171,7 +4171,7 @@ ASSETS = [
     },
     {
         "id": 1002,
-        "name": "AMA_皮肤_2",
+        "name": "亚马逊_皮肤_2",
         "type": Assets.AMA.value,
         "author": "",
         "description": "亚马逊-白色比基尼",
@@ -4222,10 +4222,10 @@ ASSETS = [
     },
     {
         "id": 1003,
-        "name": "AMA_皮肤_3",
+        "name": "亚马逊_皮肤_3",
         "type": Assets.AMA.value,
         "author": "Tuluhan",
-        "description": "亚马逊-西部牛仔 (加Q群下载, JCYMOD素材\1003.zip)",
+        "description": r"亚马逊-西部牛仔 (加Q群下载, JCYMOD素材\1003.zip)",
         "source": "https://www.inven.co.kr/board/diablo2/5842/8331",
         "url": "https://gitee.com/jcymeow/jcymod_d2r_assets/releases/download/v1.6.7/1003.zip",
         "file": "1003.zip",
@@ -4378,6 +4378,106 @@ ASSETS = [
             "data/hd/character/player/amazon/torso_med_lod2.model",
             "data/hd/character/player/amazon/torso_med_lod3.model",
             "data/hd/character/player/amazon/torso_med_lod4.model"
+        ]
+    },
+    {
+        "id": 1004,
+        "name": "亚马逊_皮肤_4",
+        "type": Assets.AMA.value,
+        "author": "풍선",
+        "description": "亚马逊-泰兰德(魔兽)",
+        "source": "https://www.inven.co.kr/board/diablo2/5842/8695",
+        "url": "https://gitee.com/jcymeow/jcymod_d2r_assets/releases/download/v1.6.8/1004.zip",
+        "file": "1004.zip",
+        "image": "https://gitee.com/jcymeow/jcymod_d2r_assets/raw/master/release/1004.png",
+        "size": 18120632,
+        "md5": "8A82F116B1B36581B1DE5AE2780AA062",
+        PREPROCESS_METHOD: [
+            {
+                METHOD: Methods.BACKUP_RESOTRE_FILES,
+                PARAMS: {
+                    "operation": Operation.BACKUP,
+                    "files": [
+                        "data/hd/missiles/arrow.json",
+                    ]
+                }
+            },
+        ],
+        APPLY_METHOD: [],
+        REMOVE_METHOD: [
+            {
+                METHOD: Methods.BACKUP_RESOTRE_FILES,
+                PARAMS: {
+                    "operation": Operation.RESOTRE,
+                    "files": [
+                        "data/hd/missiles/arrow.json",
+                    ]
+                }
+            },
+        ],
+        "list": [
+            "data/hd/character/common/common_ktint.texture",
+            "data/hd/character/player/amazon/amazon_state_machine.json",
+            "data/hd/character/player/amazon/animation/combined.animations",
+            "data/hd/character/player/amazon/animation/combined.timelines",
+            "data/hd/character/player/amazon/skeleton/amazon.skeleton",
+            "data/hd/character/player/amazon/textures/tyrande/albedo_bow.texture",
+            "data/hd/character/player/amazon/textures/tyrande/albedo_glow.texture",
+            "data/hd/character/player/amazon/textures/tyrande/albedo_glowbow.texture",
+            "data/hd/character/player/amazon/textures/tyrande/albedo_hair.texture",
+            "data/hd/character/player/amazon/textures/tyrande/albedo_main.texture",
+            "data/hd/character/player/amazon/textures/tyrande/albedo_mount.texture",
+            "data/hd/character/player/amazon/textures/tyrande/albedo_mountarmor.texture",
+            "data/hd/character/player/amazon/textures/tyrande/mask.texture",
+            "data/hd/character/player/amazon/textures/tyrande/normal_bow.texture",
+            "data/hd/character/player/amazon/textures/tyrande/normal_hair.texture",
+            "data/hd/character/player/amazon/textures/tyrande/normal_main.texture",
+            "data/hd/character/player/amazon/textures/tyrande/normal_mount.texture",
+            "data/hd/character/player/amazon/textures/tyrande/normal_mountarmor.texture",
+            "data/hd/character/player/amazon/textures/tyrande/orm_bow.texture",
+            "data/hd/character/player/amazon/textures/tyrande/orm_hair.texture",
+            "data/hd/character/player/amazon/textures/tyrande/orm_main.texture",
+            "data/hd/character/player/amazon/textures/tyrande/orm_mount.texture",
+            "data/hd/character/player/amazon/textures/tyrande/orm_mountarmor.texture",
+            "data/hd/character/player/amazon/textures/tyrande/thickness.texture",
+            "data/hd/character/player/amazon/textures/tyrande/thickness_main.texture",
+            "data/hd/character/player/amazon/torso_lit_lod0.model",
+            "data/hd/character/player/amazon/torso_lit_lod1.model",
+            "data/hd/character/player/amazon/torso_lit_lod2.model",
+            "data/hd/character/player/amazon/torso_lit_lod3.model",
+            "data/hd/character/player/amazon/torso_lit_lod4.model",
+            "data/hd/character/player/amazon.frontend",
+            "data/hd/character/player/amazon.json",
+            "data/hd/items/weapon/bow/composite_bow.json",
+            "data/hd/items/weapon/bow/crossbow.json",
+            "data/hd/items/weapon/bow/doomspittle.json",
+            "data/hd/items/weapon/bow/heavy_crossbow.json",
+            "data/hd/items/weapon/bow/hellcast.json",
+            "data/hd/items/weapon/bow/hellclap.json",
+            "data/hd/items/weapon/bow/hunters_bow.json",
+            "data/hd/items/weapon/bow/ichorsting.json",
+            "data/hd/items/weapon/bow/kuko_shakaku.json",
+            "data/hd/items/weapon/bow/langer_briser.json",
+            "data/hd/items/weapon/bow/leadcrow.json",
+            "data/hd/items/weapon/bow/light_crossbow.json",
+            "data/hd/items/weapon/bow/long_battle_bow.json",
+            "data/hd/items/weapon/bow/long_bow.json",
+            "data/hd/items/weapon/bow/long_war_bow.json",
+            "data/hd/items/weapon/bow/piercerib.json",
+            "data/hd/items/weapon/bow/pullspite.json",
+            "data/hd/items/weapon/bow/pus_spiter.json",
+            "data/hd/items/weapon/bow/reflex_bow.json",
+            "data/hd/items/weapon/bow/repeating_crossbow.json",
+            "data/hd/items/weapon/bow/short_battle_bow.json",
+            "data/hd/items/weapon/bow/short_bow.json",
+            "data/hd/items/weapon/bow/short_war_bow.json",
+            "data/hd/items/weapon/bow/stag_bow.json",
+            "data/hd/items/weapon/bow/whichwild_string.json",
+            "data/hd/missiles/arrow/arrow_lod0.model",
+            "data/hd/missiles/arrow/tyrande_arrow_alb.texture",
+            "data/hd/missiles/arrow/tyrande_arrow_nrm.texture",
+            "data/hd/missiles/arrow/tyrande_arrow_orm.texture",
+            "data/hd/missiles/arrow.json"
         ]
     },
     # 法师(1100, 1200)
