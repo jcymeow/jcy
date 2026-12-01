@@ -291,8 +291,6 @@ class FeatureController:
             Function.ITEM_NOTIFICATION.value: self.file_operations.modify_item_notification,
             
             # --- Switch区 ---
-            # 动画.角色尸体.添加光照指引
-            Function.ANIMATION_CHARACTER_REMAINS_ADD_POINTER.value: self.file_operations.switch_remains_pointer,
             # 环境.A1高塔地牢.添加方向指引
             Function.ENV_TOWER_CELLAR_ADD_POINTER.value: self.file_operations.switch_tower_cellar_pointer,
             # 环境.A2墓穴.添加方向指引
