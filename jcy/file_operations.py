@@ -3172,10 +3172,6 @@ class FileOperations:
         ]
         funcs.append(self.common_rename(banks, "5" in keys_set))
 
-        # --- 开启 Alt提示 ---
-        alts = [r"data/global/ui/layouts/showitemspanelhd.json"]
-        funcs.append(self.common_rename(alts, "6" in keys_set))
-
         results = [f for f in funcs]
         summary = tuple(sum(values) for values in zip(*results))
         return summary
@@ -3995,6 +3991,35 @@ class FileOperations:
             print(e)
 
         return count, total
+
+
+    def modify_show_items(self, value: list):
+        """显示物品设置"""
+        try:
+            # jcy\jcy.mpq\data\global\ui\layouts\showitemspanelhd.json
+            json_data = None
+            json_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/showitemspanelhd.json")
+            with open(json_path, 'r', encoding='utf-8') as f:
+                json_data = json.load(f)
+
+            # 锚点x
+            json_data["fields"]["anchor"]["x"] = parse_numeric(value[0])
+            # 锚点y
+            json_data["fields"]["anchor"]["y"] = parse_numeric(value[1])
+            # 坐标X
+            json_data["children"][0]["fields"]["rect"]["x"] = parse_numeric(value[2])
+            # 坐标Y
+            json_data["children"][0]["fields"]["rect"]["y"] = parse_numeric(value[3])
+            # 图片大小
+            json_data["children"][0]["fields"]["rect"]["scale"] = parse_numeric(value[4])
+
+            with open(json_path, 'w', encoding='utf-8') as f:
+                json.dump(json_data, f, ensure_ascii=False, indent=4)
+            return 1, 1
+        except Exception as e:
+            print(e)
+            return 0, 1
+        
 
 
     def modify_esc_func(sefl, radio: str = "0"):

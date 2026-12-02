@@ -1,25 +1,26 @@
 {
-  "type": "ShowItemsPanel",
-  "name": "ShowItemsPanel",
-  "fields": {
-    "priority": -1,
-    "showDurationMilliseconds": 10000,
-    "anchor": {
-      "x": 1,
-      "y": 1
-    }
-  },
-  "children": [
-    {
-      "type": "ImageWidget",
-      "name": "JcyAlt",
-      "fields": {
-        "rect": {
-          "x": -40,
-          "y": -40
-        },
-        "filename": "PANEL/PARTY/Eyebtn"
-      }
-    }
-  ]
+    "type": "ShowItemsPanel",
+    "name": "ShowItemsPanel",
+    "fields": {
+        "priority": -10,
+        "showDurationMilliseconds": 10000,
+        "anchor": {
+            "x": 1,
+            "y": 1
+        }
+    },
+    "children": [
+        {
+            "type": "ImageWidget",
+            "name": "JcyAlt",
+            "fields": {
+                "rect": {
+                    "x": -80,
+                    "y": -80,
+                    "scale": 2.0
+                },
+                "filename": "PANEL/PARTY/Eyebtn"
+            }
+        }
+    ]
 }

@@ -1430,6 +1430,7 @@ class Function(Enum):
     ACT4_WAYPOINT_7 = "Act4Waypoint7"
     ACT4_WAYPOINT_8 = "Act4Waypoint8"
     ACT4_WAYPOINT_9 = "Act4Waypoint9"
+    SHOW_ITEMS_SETTING = "ShowItemsSetting"
 
     GAME_SETTING = "GameSetting"
     GAME_SETTING2 = "GameSetting2"

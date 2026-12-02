@@ -149,6 +149,16 @@ class FeatureConfig:
                                 "7": "编年史",
                             }
                         },
+                        {
+                            "fid": Function.SHOW_ITEMS_SETTING.value,
+                            "type": ARRAY,
+                            "text": "显示物品设置",
+                            "colspan": 100,
+                            "length": 5,
+                            "labels": ["锚点x", "锚点y", "坐标x", "坐标y", "图片大小"],
+                            "values": [1, 1, -40, -40, 1.0],
+                            "cols": 5
+                        },
                     ]
                 },
                 {
@@ -186,7 +196,6 @@ class FeatureConfig:
                                 "1": "迷你按钮栏",
                                 "2": "默开迷你血条",
                                 "3": "默开迷你盒子",
-                                "6": "Alt提示",
                                 "5": "储物箱特效"
                             }
                         },
