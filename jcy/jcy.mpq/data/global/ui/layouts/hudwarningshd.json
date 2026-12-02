@@ -248,9 +248,17 @@
         },
         {
             "type": "TimerWidget",
-            "name": "CloseInventory",
+            "name": "OpenJcyWeaponSwap",
             "fields": {
                 "time": 0.007,
+                "message": "PanelManager:OpenPanel:JcyWeaponSwap"
+            }
+        },
+        {
+            "type": "TimerWidget",
+            "name": "CloseInventory",
+            "fields": {
+                "time": 0.008,
                 "message": "PlayerInventoryPanelMessage:Close"
             }
         },
@@ -258,7 +266,7 @@
             "type": "TimerWidget",
             "name": "TimerClose",
             "fields": {
-                "time": 0.008,
+                "time": 0.009,
                 "message": "PanelManager:ClosePanel:HUDWarnings"
             }
         }

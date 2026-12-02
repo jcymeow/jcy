@@ -197,8 +197,14 @@ class FeatureController:
             Function.MINI_CUBE.value: self.file_operations.modify_mini_cube,
             # 迷你按钮栏
             Function.MINI_BUTTONS.value: self.file_operations.modify_mini_buttons,
+            # 显示物品开关
+            Function.SHOW_ITEMS_SWITCH.value: self.file_operations.switch_show_items,
             # 显示物品设置
             Function.SHOW_ITEMS_SETTING.value: self.file_operations.modify_show_items,
+            # 正副手提示开关
+            Function.WEAPON_SWAP_SWITCH.value: self.file_operations.switch_weapon_swap,
+            # 正副手提示设置
+            Function.WEAPON_SWAP_SETTING.value: self.file_operations.modify_weapon_swap,
 
             # 游戏设置
             Function.GAME_SETTING.value: self.file_operations.select_game_setting,

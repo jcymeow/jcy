@@ -1,0 +1,38 @@
+{
+    "type": "PlayerInventoryPanel",
+    "name": "JcyWeaponSwap",
+    "fields": {
+        "priority": -1,
+        "anchor": {
+            "x": 1,
+            "y": 1
+        }
+    },
+    "children": [
+        {
+            "type": "ImageWidget",
+            "name": "background_right_arm_selected",
+            "fields": {
+                "rect": {
+                    "x": -162,
+                    "y": -80,
+                    "scale": 2.0
+                },
+                "filename": "jcy\\swap\\weapon_swap"
+            }
+        },
+        {
+            "type": "ImageWidget",
+            "name": "background_right_arm",
+            "fields": {
+                "rect": {
+                    "x": -162,
+                    "y": -80,
+                    "scale": 2.0
+                },
+                "filename": "jcy\\swap\\weapon_swap",
+                "frame": 1
+            }
+        }
+    ]
+}

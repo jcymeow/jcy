@@ -3993,12 +3993,23 @@ class FileOperations:
         return count, total
 
 
+    def switch_show_items(self, value):
+        """显示物品开关"""
+        _files = [
+            r"data/global/ui/layouts/showitemspanelhd.json",
+        ]
+        switch = str(value) == "1"
+        return self.common_rename(_files, switch)
+
+
     def modify_show_items(self, value: list):
         """显示物品设置"""
         try:
             # jcy\jcy.mpq\data\global\ui\layouts\showitemspanelhd.json
             json_data = None
             json_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/showitemspanelhd.json")
+            if not os.path.exists(json_path):
+                json_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/showitemspanelhd.json.tmp")
             with open(json_path, 'r', encoding='utf-8') as f:
                 json_data = json.load(f)
 
@@ -4019,7 +4030,48 @@ class FileOperations:
         except Exception as e:
             print(e)
             return 0, 1
-        
+
+
+    def switch_weapon_swap(self, value):
+        """正副手提示开关"""
+        _files = [
+            r"data/global/ui/layouts/JcyWeaponSwaphd.json",
+        ]
+        switch = str(value) == "1"
+        return self.common_rename(_files, switch)
+    
+
+    def modify_weapon_swap(self, value: list):
+        """正副手提示设置"""
+        try:
+            # jcy\jcy.mpq\data\global\ui\layouts\JcyWeaponSwaphd.json
+            json_data = None
+            json_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/JcyWeaponSwaphd.json")
+            if not os.path.exists(json_path):
+                json_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/JcyWeaponSwaphd.json.tmp")
+            with open(json_path, 'r', encoding='utf-8') as f:
+                json_data = json.load(f)
+
+            # 锚点x
+            json_data["fields"]["anchor"]["x"] = parse_numeric(value[0])
+            # 锚点y
+            json_data["fields"]["anchor"]["y"] = parse_numeric(value[1])
+            # 坐标X
+            json_data["children"][0]["fields"]["rect"]["x"] = parse_numeric(value[2])
+            json_data["children"][1]["fields"]["rect"]["x"] = parse_numeric(value[2])
+            # 坐标Y
+            json_data["children"][0]["fields"]["rect"]["y"] = parse_numeric(value[3])
+            json_data["children"][1]["fields"]["rect"]["y"] = parse_numeric(value[3])
+            # 图片大小
+            json_data["children"][0]["fields"]["rect"]["scale"] = parse_numeric(value[4])
+            json_data["children"][1]["fields"]["rect"]["scale"] = parse_numeric(value[4])
+
+            with open(json_path, 'w', encoding='utf-8') as f:
+                json.dump(json_data, f, ensure_ascii=False, indent=4)
+            return 1, 1
+        except Exception as e:
+            print(e)
+            return 0, 1
 
 
     def modify_esc_func(sefl, radio: str = "0"):

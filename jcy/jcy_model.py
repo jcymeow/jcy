@@ -150,13 +150,43 @@ class FeatureConfig:
                             }
                         },
                         {
+                            "fid": Function.SHOW_ITEMS_SWITCH.value,
+                            "type": RADIO,
+                            "text": "显示物品开关",
+                            "colspan": 30,
+                            "params": {
+                                "0": "关闭",
+                                "1": "开启",
+                            }
+                        },
+                        {
                             "fid": Function.SHOW_ITEMS_SETTING.value,
                             "type": ARRAY,
                             "text": "显示物品设置",
-                            "colspan": 100,
+                            "colspan": 70,
                             "length": 5,
                             "labels": ["锚点x", "锚点y", "坐标x", "坐标y", "图片大小"],
                             "values": [1, 1, -40, -40, 1.0],
+                            "cols": 5
+                        },
+                        {
+                            "fid": Function.WEAPON_SWAP_SWITCH.value,
+                            "type": RADIO,
+                            "text": "正副手提示开关",
+                            "colspan": 30,
+                            "params": {
+                                "0": "关闭",
+                                "1": "开启",
+                            }
+                        },
+                        {
+                            "fid": Function.WEAPON_SWAP_SETTING.value,
+                            "type": ARRAY,
+                            "text": "正副手提示设置",
+                            "colspan": 70,
+                            "length": 5,
+                            "labels": ["锚点x", "锚点y", "坐标x", "坐标y", "图片大小"],
+                            "values": [1, 1, -81, -40, 1.0],
                             "cols": 5
                         },
                     ]

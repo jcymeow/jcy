@@ -32,8 +32,8 @@ D2R_DATA_VERSION_URL = (
 
 # 控制器窗口默认大小
 APP_SIZE = {
-    "width": 754,
-    "height": 800,
+    "width": 900,
+    "height": 900,
 }
 
 # 区服地址
@@ -1430,7 +1430,10 @@ class Function(Enum):
     ACT4_WAYPOINT_7 = "Act4Waypoint7"
     ACT4_WAYPOINT_8 = "Act4Waypoint8"
     ACT4_WAYPOINT_9 = "Act4Waypoint9"
+    SHOW_ITEMS_SWITCH = "ShowItemsSwitch"
     SHOW_ITEMS_SETTING = "ShowItemsSetting"
+    WEAPON_SWAP_SWITCH = "WeaponSwapSwitch"
+    WEAPON_SWAP_SETTING = "WeaponSwapSetting"
 
     GAME_SETTING = "GameSetting"
     GAME_SETTING2 = "GameSetting2"
