@@ -1490,21 +1490,21 @@
     },
     "JcyVersion": {
         "Key": "JcyVersion",
-        "enUS": "v1.6.8.1",
-        "zhTW": "v1.6.8.1",
-        "sgTW": "v1.6.8.1",
-        "zhCN": "v1.6.8.1",
-        "sgCN": "v1.6.8.1",
-        "bnCN": "v1.6.8.1"
+        "enUS": "v1.6.9",
+        "zhTW": "v1.6.9",
+        "sgTW": "v1.6.9",
+        "zhCN": "v1.6.9",
+        "sgCN": "v1.6.9",
+        "bnCN": "v1.6.9"
     },
     "JcyReleaseDate": {
         "Key": "JcyReleaseDate",
-        "enUS": "20261201",
-        "zhTW": "20261201",
-        "sgTW": "20261201",
-        "zhCN": "20261201",
-        "sgCN": "20261201",
-        "bnCN": "20261201"
+        "enUS": "20261204",
+        "zhTW": "20261204",
+        "sgTW": "20261204",
+        "zhCN": "20261204",
+        "sgCN": "20261204",
+        "bnCN": "20261204"
     },
     "JcyQuickGame": {
         "Key": "JcyQuickGame",
