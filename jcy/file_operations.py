@@ -2834,44 +2834,6 @@ class FileOperations:
         return count, total
 
 
-    def select_game_setting(self, keys: list):
-        """游戏设置"""
-        if keys is None:
-            return (0, 0)
-
-        # 文件
-        _files = {
-            # 快速创建游戏
-            "1" : [
-                # 
-                r"data/global/ui/layouts/mainmenupanelhd.json",
-            ],
-            # 更大的好友菜单
-            "3": [
-                r"data/global/ui/layouts/contextmenuhd.json",
-            ],
-            # 画面变亮
-            "4": [
-                r"data/hd/env/vis",
-                r"data/global/excel/lvlprest.txt",
-            ],
-            # 左键快速购买
-            "6": [
-                r"data/global/ui/layouts/vendorpanellayouthd.json",
-            ],
-        }
-
-        funcs = []
-        for k, v in _files.items():
-            sub = self.common_rename(v, k in keys)
-            funcs.append(sub)
-
-        results = [f for f in funcs]
-        summary = tuple(sum(values) for values in zip(*results))
-        
-        return summary
-    
-
     def select_game_setting2(self, keys: list):
         """游戏设置2"""
         if keys is None:
@@ -4175,6 +4137,15 @@ class FileOperations:
         return self.common_rename(_files, switch)
 
 
+    def switch_env_vis_brighten(self, value):
+        """环境.场景.提升亮度"""
+        _files = [
+            r"data/hd/env/vis",
+            r"data/global/excel/lvlprest.txt",
+        ]
+        return self.common_rename(_files, str(value) == "1")
+
+
     def switch_excel_states_remove_body(self, value):
         """Excel.状态.寻找药水/物品后尸体消失"""
         switch = str(value) == "1"
@@ -4346,6 +4317,14 @@ class FileOperations:
         return count, total
 
 
+    def switch_vendor_extra(self, value):
+        """布局.商店.左键单击购买"""
+        _files = [
+            r"data/global/ui/layouts/vendorpanellayouthd.json",
+        ]
+        return self.common_rename(_files, str(value) == "1")
+
+
     def switch_hostility_scale_up(self, value):
         """布局.敌意.强化展示效果"""
         count = 0
@@ -4378,6 +4357,15 @@ class FileOperations:
 
         characterstatspanelhd = r"data/global/ui/layouts/characterstatspanelhd.json"
         return self.common_select(characterstatspanelhd, value)
+
+
+    def switch_contextmenu_zoomin(self, value):
+
+        """布局.好友功能菜单.放大"""
+        _files = [
+            r"data/global/ui/layouts/contextmenuhd.json",
+        ]
+        return self.common_rename(_files, str(value) == "1")
 
 
     def switch_hireling_extra(self, value):
@@ -4470,6 +4458,14 @@ class FileOperations:
 
         summary = [sum(column) for column in zip(*funcs)]
         return summary
+
+
+    def switch_mainmenu_quickgame(self, value):
+        """布局.主菜单.添加快速难度按钮&点击角色创建最高难度游戏"""
+        _files = [
+            r"data/global/ui/layouts/mainmenupanelhd.json",
+        ]
+        return self.common_rename(_files, str(value) == "1")
 
 
     def switch_shrine_exprience(self, value):

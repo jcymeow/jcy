@@ -206,8 +206,6 @@ class FeatureController:
             # 正副手提示设置
             Function.WEAPON_SWAP_SETTING.value: self.file_operations.modify_weapon_swap,
 
-            # 游戏设置
-            Function.GAME_SETTING.value: self.file_operations.select_game_setting,
             # 游戏设置2
             Function.GAME_SETTING2.value: self.file_operations.select_game_setting2,
             # 控件设置
@@ -306,6 +304,8 @@ class FeatureController:
             Function.ENV_WORLD_STONE_ADD_POINTER.value: self.file_operations.switch_world_stone_pointer,
             # 环境.天气事件.移除恐怖区域切换效果
             Function.ENV_WEATHER_EVENT_TERROR_ZONE.value: self.file_operations.switch_event_terror_zone,
+            # 环境.场景.提升亮度
+            Function.ENV_VIS_BRIGHTEN.value: self.file_operations.switch_env_vis_brighten,
             # Excel.状态.寻找药水/物品后尸体消失
             Function.EXCEL_STATES_REMOVE_BODY.value: self.file_operations.switch_excel_states_remove_body,
             # 本地化.日期格式.开启'年-月-日 时:分:秒'
@@ -318,16 +318,22 @@ class FeatureController:
             Function.LAYOUTS_HOSTILITY_SCALE_UP.value: self.file_operations.switch_hostility_scale_up,
             # 布局.角色属性.扩展(添加各职业施法档位提示)
             Function.LAYOUTS_CHARACTER_STATS_EXTRA.value: self.file_operations.switch_character_stats,
+            # 布局.好友功能菜单.放大
+            Function.LAYOUTS_CONTEXTMENU_ZOOMIN.value: self.file_operations.switch_contextmenu_zoomin,
             # 布局.佣兵面板.扩展(增加佣兵信息提示)
             Function.LAYOUTS_HIRELING_INVENTORY_EXTRA.value: self.file_operations.switch_hireling_extra,
             # 布局.物品栏.联动打开迷你盒子
             Function.LAYOUTS_INVENTORY_ADD_CUBE.value: self.file_operations.switch_inventory_cube,
             # 布局.物品栏.扩展(收缩装备槽位&添加迷你盒子/公式提示)
             Function.LAYOUTS_INVENTORY_EXTRA.value: self.file_operations.switch_inventory_extra,
-            # 布局.主菜单.扩展(融合大厅, 移除聊天)
+            # 布局.主页面.扩展(融合大厅, 移除聊天)
             Function.LAYOUTS_MAINMENU_EXTRA.value: self.file_operations.switch_mainmenu_extra,
+            # 布局.主菜单.添加快速难度按钮&点击角色创建最高难度游戏
+            Function.LAYOUTS_MAINMENU_QUICKGAME.value: self.file_operations.switch_mainmenu_quickgame,
             # 布局.队伍.展示等级/职业/位置
             Function.LAYOUTS_PARTY_INFO_EXTRA.value: self.file_operations.switch_party_extra,
+            # 布局.商店.左键单击购买
+            Function.LAYOUTS_VENDOR_EXTRA.value: self.file_operations.switch_vendor_extra,
             # 祭坛.经验祭坛.扩展(增加黑色光圈, 巴尔环)
             Function.SHRINE_EXPERIENCE_EXTRA.value: self.file_operations.switch_shrine_exprience,
             # 祭坛.宝石祭坛.扩展(增加黑色光圈, 语音提示, 巴尔环, 宝石标记)

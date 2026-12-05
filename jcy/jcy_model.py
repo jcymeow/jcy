@@ -195,18 +195,6 @@ class FeatureConfig:
                     "text": "游戏&环境",
                     "children": [
                         {
-                            "fid": Function.GAME_SETTING.value,
-                            "type": CHECK,
-                            "text": "游戏设置1",
-                            "colspan": 100,
-                            "params": {
-                                "1": "快速创建游戏",
-                                "3": "更大的好友菜单",
-                                "4": "画面变亮",
-                                "6": "左键快速购买",
-                            }
-                        },
-                        {
                             "fid": Function.GAME_SETTING2.value,
                             "type": CHECK,
                             "text": "游戏设置2",
@@ -817,6 +805,13 @@ class FeatureConfig:
                             "event": "移除恐怖区域切换效果"
                         },
                         {
+                            "fid": Function.ENV_VIS_BRIGHTEN.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "场景",
+                            "event": "提升亮度"
+                        },
+                        {
                             "fid": Function.EXCEL_STATES_REMOVE_BODY.value,
                             "type": SWITCH,
                             "category": "Excel",
@@ -829,6 +824,13 @@ class FeatureConfig:
                             "category": "布局",
                             "target": "角色属性",
                             "event": "扩展(增加各职业施法档位提示)"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_CONTEXTMENU_ZOOMIN.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "好友功能菜单",
+                            "event": "放大"
                         },
                         {
                             "fid": Function.LAYOUTS_HIRELING_INVENTORY_EXTRA.value,
@@ -862,8 +864,15 @@ class FeatureConfig:
                             "fid": Function.LAYOUTS_MAINMENU_EXTRA.value,
                             "type": SWITCH,
                             "category": "布局",
-                            "target": "主菜单",
+                            "target": "主页面",
                             "event": "扩展(融合大厅, 移除聊天)"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_MAINMENU_QUICKGAME.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "主菜单",
+                            "event": "添加快速难度按钮&点击角色创建最高难度游戏"
                         },
                         {
                             "fid": Function.LAYOUTS_PARTY_INFO_EXTRA.value,
@@ -871,6 +880,13 @@ class FeatureConfig:
                             "category": "布局",
                             "target": "队伍",
                             "event": "展示等级/职业/位置"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_VENDOR_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "商店",
+                            "event": "左键单击购买"
                         },
                         {
                             "fid": Function.LOCAL_DATE_FORMAT_TIMESTAMP.value,
