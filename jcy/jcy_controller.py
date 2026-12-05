@@ -206,8 +206,6 @@ class FeatureController:
             # 正副手提示设置
             Function.WEAPON_SWAP_SETTING.value: self.file_operations.modify_weapon_swap,
 
-            # 游戏设置2
-            Function.GAME_SETTING2.value: self.file_operations.select_game_setting2,
             # 控件设置
             Function.CONTROLS_SETTING.value: self.file_operations.select_controls_setting,
             # ESC设置
@@ -330,8 +328,12 @@ class FeatureController:
             Function.LAYOUTS_MAINMENU_EXTRA.value: self.file_operations.switch_mainmenu_extra,
             # 布局.主菜单.添加快速难度按钮&点击角色创建最高难度游戏
             Function.LAYOUTS_MAINMENU_QUICKGAME.value: self.file_operations.switch_mainmenu_quickgame,
+            # 布局.面板.隐藏边框&铰链
+            Function.LAYOUTS_PANEL_BORDER_HIDE.value: self.file_operations.switch_panel_border_hide,
             # 布局.队伍.展示等级/职业/位置
             Function.LAYOUTS_PARTY_INFO_EXTRA.value: self.file_operations.switch_party_extra,
+            # 布局.暂停面板.增加'重开地狱游戏'按钮
+            Function.LAYOUTS_PAUSE_ADD_HELL.value: self.file_operations.switch_puase_add_hell, 
             # 布局.商店.左键单击购买
             Function.LAYOUTS_VENDOR_EXTRA.value: self.file_operations.switch_vendor_extra,
             # 祭坛.经验祭坛.扩展(增加黑色光圈, 巴尔环)
@@ -340,6 +342,8 @@ class FeatureController:
             Function.SHRINE_GEM_EXTRA.value: self.file_operations.switch_shrine_gem,
             # 精灵图.迷你盒子.透明化
             Function.SPRITE_CUBE_TRANSPARENT.value: self.file_operations.switch_cube_transparent,
+            # 对象.箱子.增加蓝色火苗
+            Function.OBJECTS_CHEST_ADD_FLAME.value: self.file_operations.switch_chest_add_flame,
             # 对象.Act5邪龛.增加光照效果
             Function.OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT.value: self.file_operations.switch_ice_cave_evil_urn_light,
             # 纹理.屏幕四角.祛除黑雾

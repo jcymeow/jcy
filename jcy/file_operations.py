@@ -2834,262 +2834,6 @@ class FileOperations:
         return count, total
 
 
-    def select_game_setting2(self, keys: list):
-        """游戏设置2"""
-        if keys is None:
-            return (0, 0)
-
-        _files = {
-            # 隐藏边框&铰链A
-            "2": [
-                r"data/global/ui/layouts/panelborderspanelhd.json",
-            ],
-            # 箱子增加蓝色火苗
-            "5": [
-                r"data/hd/objects/armor_weapons/armor_stand_1.json",
-                r"data/hd/objects/armor_weapons/armor_stand_2.json",
-                r"data/hd/objects/armor_weapons/armor_stand_left.json",
-                r"data/hd/objects/armor_weapons/armor_stand_right.json",
-                r"data/hd/objects/armor_weapons/weapon_rack_1.json",
-                r"data/hd/objects/armor_weapons/weapon_rack_2.json",
-                r"data/hd/objects/armor_weapons/weapon_rack_left.json",
-                r"data/hd/objects/armor_weapons/weapon_rack_right.json",
-                r"data/hd/objects/caskets/act_3_dungeon_casket.json",
-                r"data/hd/objects/caskets/arcane_casket_1.json",
-                r"data/hd/objects/caskets/baal_tomb_1.json",
-                r"data/hd/objects/caskets/baal_tomb_2.json",
-                r"data/hd/objects/caskets/baal_tomb_3.json",
-                r"data/hd/objects/caskets/casket_1.json",
-                r"data/hd/objects/caskets/casket_2.json",
-                r"data/hd/objects/caskets/casket_3.json",
-                r"data/hd/objects/caskets/casket_4.json",
-                r"data/hd/objects/caskets/casket_5.json",
-                r"data/hd/objects/caskets/casket_6.json",
-                r"data/hd/objects/caskets/desert_coffin.json",
-                r"data/hd/objects/caskets/ground_tomb.json",
-                r"data/hd/objects/caskets/mummy_casket.json",
-                r"data/hd/objects/caskets/tomb_act_2.json",
-                r"data/hd/objects/caskets/tomb_baal_1.json",
-                r"data/hd/objects/caskets/tomb_baal_2.json",
-                r"data/hd/objects/caskets/tomb_baal_3.json",
-                r"data/hd/objects/caskets/tomb_baal_4.json",
-                r"data/hd/objects/caskets/tomb_baal_5.json",
-                r"data/hd/objects/caskets/tomb_baal_6.json",
-                r"data/hd/objects/caskets/tomb_baal_7.json",
-                r"data/hd/objects/caskets/tomb_baal_8.json",
-                r"data/hd/objects/caskets/tomb_baal_9.json",
-                r"data/hd/objects/caskets/yet_another_tomb.json",
-                r"data/hd/objects/characters/burned_body_1_act_1.json",
-                r"data/hd/objects/characters/corpse_1_act_3.json",
-                r"data/hd/objects/characters/corpse_2_act_3.json",
-                r"data/hd/objects/characters/corpse_3.json",
-                r"data/hd/objects/characters/corpse_skeleton.json",
-                r"data/hd/objects/characters/damned_v_1.json",
-                r"data/hd/objects/characters/damned_v_2.json",
-                r"data/hd/objects/characters/dead_barbarian.json",
-                r"data/hd/objects/characters/dead_palace_guard.json",
-                r"data/hd/objects/characters/dead_person.json",
-                r"data/hd/objects/characters/dead_person_again.json",
-                r"data/hd/objects/characters/dungeon_guy.json",
-                r"data/hd/objects/characters/guard_corpse_2_act_2.json",
-                r"data/hd/objects/characters/guard_on_a_stick.json",
-                r"data/hd/objects/characters/harem_guard_1.json",
-                r"data/hd/objects/characters/harem_guard_2.json",
-                r"data/hd/objects/characters/harem_guard_3.json",
-                r"data/hd/objects/characters/harem_guard_4.json",
-                r"data/hd/objects/characters/jack_in_the_box_1.json",
-                r"data/hd/objects/characters/jack_in_the_box_2.json",
-                r"data/hd/objects/characters/rogue_corpse_1.json",
-                r"data/hd/objects/characters/rogue_corpse_2.json",
-                r"data/hd/objects/characters/rogue_rolling_corpse_1.json",
-                r"data/hd/objects/characters/rogue_staked_corpse_1.json",
-                r"data/hd/objects/characters/rogue_staked_corpse_2.json",
-                r"data/hd/objects/characters/sewer_dungeon_body.json",
-                r"data/hd/objects/characters/wirt.json",
-                r"data/hd/objects/characters/yet_another_dead_body.json",
-                r"data/hd/objects/chests/arcane_chest_1.json",
-                r"data/hd/objects/chests/arcane_chest_2.json",
-                r"data/hd/objects/chests/arcane_chest_3.json",
-                r"data/hd/objects/chests/arcane_chest_4.json",
-                r"data/hd/objects/chests/chest_1_b.json",
-                r"data/hd/objects/chests/chest_2.json",
-                r"data/hd/objects/chests/chest_2_b.json",
-                r"data/hd/objects/chests/chest_3.json",
-                r"data/hd/objects/chests/chest_3_b.json",
-                r"data/hd/objects/chests/chest_4.json",
-                r"data/hd/objects/chests/chest_5.json",
-                r"data/hd/objects/chests/chest_6.json",
-                r"data/hd/objects/chests/chest_7.json",
-                r"data/hd/objects/chests/chest_8.json",
-                r"data/hd/objects/chests/chest_burial_r.json",
-                r"data/hd/objects/chests/chest_bur_i_all.json",
-                r"data/hd/objects/chests/chest_outdoor_1.json",
-                r"data/hd/objects/chests/chest_outdoor_2.json",
-                r"data/hd/objects/chests/chest_outdoor_3.json",
-                r"data/hd/objects/chests/chest_outdoor_4.json",
-                r"data/hd/objects/chests/cloth_chest_l.json",
-                r"data/hd/objects/chests/cloth_chest_r.json",
-                r"data/hd/objects/chests/consolation_chest.json",
-                r"data/hd/objects/chests/forgotten_tower_chest.json",
-                r"data/hd/objects/chests/jungle_chest.json",
-                r"data/hd/objects/chests/jungle_chest_2.json",
-                r"data/hd/objects/chests/large_chest_l.json",
-                r"data/hd/objects/chests/large_chest_r.json",
-                r"data/hd/objects/chests/sewer_chest.json",
-                r"data/hd/objects/chests/sewer_chest_large_left.json",
-                r"data/hd/objects/chests/sewer_chest_med_right.json",
-                r"data/hd/objects/chests/sewer_chest_tall_left.json",
-                r"data/hd/objects/chests/sewer_chest_tall_right.json",
-                r"data/hd/objects/chests/snow_chest_l.json",
-                r"data/hd/objects/chests/snow_chest_r.json",
-                r"data/hd/objects/chests/snow_cloth_chest_l.json",
-                r"data/hd/objects/chests/snow_cloth_chest_r.json",
-                r"data/hd/objects/chests/snow_wood_chest_l.json",
-                r"data/hd/objects/chests/snow_wood_chest_r.json",
-                r"data/hd/objects/chests/special_chest_100.json",
-                r"data/hd/objects/chests/tomb_chest_1.json",
-                r"data/hd/objects/chests/tomb_chest_2.json",
-                r"data/hd/objects/chests/travincal_chest_large_left.json",
-                r"data/hd/objects/chests/travincal_chest_large_right.json",
-                r"data/hd/objects/chests/travincal_chest_med_left.json",
-                r"data/hd/objects/chests/travincal_chest_med_right.json",
-                r"data/hd/objects/chests/wood_chest_l.json",
-                r"data/hd/objects/chests/wood_chest_r.json",
-                r"data/hd/objects/destructibles/barrel.json",
-                r"data/hd/objects/destructibles/barrel_3.json",
-                r"data/hd/objects/destructibles/barrel_exploding.json",
-                r"data/hd/objects/destructibles/basket_1.json",
-                r"data/hd/objects/destructibles/basket_2.json",
-                r"data/hd/objects/destructibles/box_1.json",
-                r"data/hd/objects/destructibles/box_2.json",
-                r"data/hd/objects/destructibles/crate.json",
-                r"data/hd/objects/destructibles/dungeon_basket.json",
-                r"data/hd/objects/destructibles/dungeon_rock_pile.json",
-                r"data/hd/objects/destructibles/exploding_chest_100.json",
-                r"data/hd/objects/destructibles/e_jar_1.json",
-                r"data/hd/objects/destructibles/e_jar_2.json",
-                r"data/hd/objects/destructibles/e_jar_3.json",
-                r"data/hd/objects/destructibles/ice_cave_evil_urn.json",
-                r"data/hd/objects/destructibles/ice_cave_jar_1.json",
-                r"data/hd/objects/destructibles/ice_cave_jar_2.json",
-                r"data/hd/objects/destructibles/ice_cave_jar_3.json",
-                r"data/hd/objects/destructibles/ice_cave_jar_4.json",
-                r"data/hd/objects/destructibles/ice_cave_jar_5.json",
-                r"data/hd/objects/destructibles/jug_outdoor_1.json",
-                r"data/hd/objects/destructibles/jug_outdoor_2.json",
-                r"data/hd/objects/destructibles/pillar_2.json",
-                r"data/hd/objects/destructibles/urn_1.json",
-                r"data/hd/objects/destructibles/urn_2.json",
-                r"data/hd/objects/destructibles/urn_3.json",
-                r"data/hd/objects/destructibles/urn_4.json",
-                r"data/hd/objects/destructibles/urn_5.json",
-                r"data/hd/objects/env_manmade/barrel_2.json",
-                r"data/hd/objects/env_manmade/bookshelf_1.json",
-                r"data/hd/objects/env_manmade/bookshelf_2.json",
-                r"data/hd/objects/env_manmade/compelling_orb.json",
-                r"data/hd/objects/env_manmade/hole_in_ground.json",
-                r"data/hd/objects/env_organic/cocoon_1.json",
-                r"data/hd/objects/env_organic/cocoon_2.json",
-                r"data/hd/objects/env_organic/goo_pile.json",
-                r"data/hd/objects/env_organic/sewer_rat_nest.json",
-                r"data/hd/objects/env_pillars/ancients_altar.json",
-                r"data/hd/objects/env_pillars/ice_cave_object_1.json",
-                r"data/hd/objects/env_pillars/inside_altar.json",
-                r"data/hd/objects/env_pillars/jungle_pillar_0.json",
-                r"data/hd/objects/env_pillars/jungle_pillar_1.json",
-                r"data/hd/objects/env_pillars/jungle_pillar_2.json",
-                r"data/hd/objects/env_pillars/jungle_pillar_3.json",
-                r"data/hd/objects/env_pillars/mephisto_pillar_1.json",
-                r"data/hd/objects/env_pillars/mephisto_pillar_2.json",
-                r"data/hd/objects/env_pillars/mephisto_pillar_3.json",
-                r"data/hd/objects/env_pillars/obelisk_1.json",
-                r"data/hd/objects/env_pillars/obelisk_2.json",
-                r"data/hd/objects/env_pillars/object_1_temple.json",
-                r"data/hd/objects/env_pillars/object_2_temple.json",
-                r"data/hd/objects/env_pillars/snowy_generic_name.json",
-                r"data/hd/objects/env_pillars/steeg_stone.json",
-                r"data/hd/objects/env_pillars/stone_stash.json",
-                r"data/hd/objects/env_pillars/tower_tome.json",
-                r"data/hd/objects/env_skeletons/e_shit.json",
-                r"data/hd/objects/env_skeletons/hell_bone_pile.json",
-                r"data/hd/objects/env_skeletons/inner_hell_object_1.json",
-                r"data/hd/objects/env_skeletons/inner_hell_object_2.json",
-                r"data/hd/objects/env_skeletons/inner_hell_object_3.json",
-                r"data/hd/objects/env_skeletons/outer_hell_object_1.json",
-                r"data/hd/objects/env_skeletons/outer_hell_skeleton.json",
-                r"data/hd/objects/env_skeletons/skull_pile.json",
-                r"data/hd/objects/env_stone/hidden_stash.json",
-                r"data/hd/objects/env_stone/rock.json",
-                r"data/hd/objects/env_stone/rock_c.json",
-                r"data/hd/objects/env_stone/rock_d.json",
-                r"data/hd/objects/env_wood/log.json",
-            ]
-        }
-
-        funcs = []
-        for key, files in _files.items():
-            sub = self.common_rename(files, key in keys)
-            funcs.append(sub)
-
-        # 2.隐藏边框&铰链B
-        try:
-            profiledhd_data = None
-            profiledhd_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/_profilehd.json")
-            with open(profiledhd_path, 'r', encoding='utf-8') as f:
-                profiledhd_data = json.load(f)
-
-            if "2" in keys:
-                profiledhd_data.pop("LeftSideSprite", None)
-                profiledhd_data.pop("LeftHingeSprite", None)
-                profiledhd_data.pop("RightSideSprite", None)
-                profiledhd_data.pop("RightHingeSprite", None)
-            else:
-                profiledhd_data["LeftSideSprite"]="PANEL\\Docking_Bar\\SidePanel_L"
-                profiledhd_data["LeftHingeSprite"]="PANEL\\Docking_Bar\\SidePanel_Hinge_L"
-                profiledhd_data["RightSideSprite"]="PANEL\\Docking_Bar\\SidePanel_R"
-                profiledhd_data["RightHingeSprite"]="PANEL\\Docking_Bar\\SidePanel_Hinge_R"
-
-            with open(profiledhd_path, 'w', encoding="utf-8") as f:
-                json.dump(profiledhd_data, f, ensure_ascii=False, indent=4)
-
-            funcs.append((1, 1))
-        except Exception as e:
-            funcs.append((0, 1))
-            print(e)
-
-        # 8.添加 重开地狱游戏按钮, 通过 按钮框和文字 控制显隐
-        try:
-            pause_data = None
-            pause_path = os.path.join(MOD_PATH, "data/global/ui/layouts/pauselayoutgardenhd.json")
-            
-            with open(pause_path, 'r', encoding='utf-8') as f:
-                pause_data = json.load(f)
-
-            for child in pause_data["children"]:
-                if "TableWidget" == child.get("type", "") and "PauseTableExtra" == child.get("name", ""):
-                    for grand_child in child["children"]:
-                        if "quickremakehellgame" == grand_child.get("name", ""):
-                            if "8" in keys:
-                                lng = jcy_config.SETTINGS.get(Language.ZHCN.value, Language.ZHTW.value)
-                                grand_child["children"][0]["fields"]["filename"] = "PauseMenu\\PauseButton"
-                                grand_child["children"][0]["fields"]["textString"] = "@JcyRemakeHellGame"
-                            else:
-                                grand_child["children"][0]["fields"]["filename"] = ""
-                                grand_child["children"][0]["fields"]["textString"] = ""
-
-            with open(pause_path, 'w', encoding="utf-8") as f:
-                json.dump(pause_data, f, ensure_ascii=False, indent=4)
-
-            funcs.append((1, 1))
-        except Exception as e:
-            funcs.append((0, 1))
-            print(e)
-
-        results = [f for f in funcs]
-        summary = tuple(sum(values) for values in zip(*results))
-        return summary
-
-
     def select_controls_setting(self, keys: list):
         """控件设置"""
         if keys is None:
@@ -4265,6 +4009,46 @@ class FileOperations:
         return count, total
 
 
+    def  switch_panel_border_hide(self, value):
+        """布局.面板.隐藏边框&铰链"""
+        funcs = []
+
+        switch = str(value) == "1"
+        _files = [
+            r"data/global/ui/layouts/panelborderspanelhd.json",
+        ]
+        funcs.append(self.common_rename(_files, switch))
+
+        try:
+            profiledhd_data = None
+            profiledhd_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/_profilehd.json")
+            with open(profiledhd_path, 'r', encoding='utf-8') as f:
+                profiledhd_data = json.load(f)
+
+            if switch:
+                profiledhd_data.pop("LeftSideSprite", None)
+                profiledhd_data.pop("LeftHingeSprite", None)
+                profiledhd_data.pop("RightSideSprite", None)
+                profiledhd_data.pop("RightHingeSprite", None)
+            else:
+                profiledhd_data["LeftSideSprite"]="PANEL\\Docking_Bar\\SidePanel_L"
+                profiledhd_data["LeftHingeSprite"]="PANEL\\Docking_Bar\\SidePanel_Hinge_L"
+                profiledhd_data["RightSideSprite"]="PANEL\\Docking_Bar\\SidePanel_R"
+                profiledhd_data["RightHingeSprite"]="PANEL\\Docking_Bar\\SidePanel_Hinge_R"
+
+            with open(profiledhd_path, 'w', encoding="utf-8") as f:
+                json.dump(profiledhd_data, f, ensure_ascii=False, indent=4)
+
+            funcs.append((1, 1))
+        except Exception as e:
+            funcs.append((0, 1))
+            print(e)
+
+        results = [f for f in funcs]
+        summary = tuple(sum(values) for values in zip(*results))
+        return summary
+
+
     def switch_party_extra(self, value):
         """布局.队伍.展示等级/职业/位置"""
 
@@ -4315,6 +4099,35 @@ class FileOperations:
             print(e)
 
         return count, total
+
+
+    def switch_puase_add_hell(self, value):
+        """布局.暂停面板.增加'重开地狱游戏'按钮"""
+        try:
+            pause_data = None
+            pause_path = os.path.join(MOD_PATH, "data/global/ui/layouts/pauselayoutgardenhd.json")
+            
+            with open(pause_path, 'r', encoding='utf-8') as f:
+                pause_data = json.load(f)
+
+            for child in pause_data["children"]:
+                if "TableWidget" == child.get("type", "") and "PauseTableExtra" == child.get("name", ""):
+                    for grand_child in child["children"]:
+                        if "quickremakehellgame" == grand_child.get("name", ""):
+                            if str(value) == "1":
+                                grand_child["children"][0]["fields"]["filename"] = "PauseMenu\\PauseButton"
+                                grand_child["children"][0]["fields"]["textString"] = "@JcyRemakeHellGame"
+                            else:
+                                grand_child["children"][0]["fields"]["filename"] = ""
+                                grand_child["children"][0]["fields"]["textString"] = ""
+
+            with open(pause_path, 'w', encoding="utf-8") as f:
+                json.dump(pause_data, f, ensure_ascii=False, indent=4)
+
+            return 1, 1
+        except Exception as e:
+            print(e)
+            return 0, 1
 
 
     def switch_vendor_extra(self, value):
@@ -4557,6 +4370,191 @@ class FileOperations:
         except Exception as e:
             print(e)
         return count, total
+
+
+    def switch_chest_add_flame(self, value):
+        """对象.箱子.增加蓝色火苗"""
+        
+        _files = [
+            r"data/hd/objects/armor_weapons/armor_stand_1.json",
+            r"data/hd/objects/armor_weapons/armor_stand_2.json",
+            r"data/hd/objects/armor_weapons/armor_stand_left.json",
+            r"data/hd/objects/armor_weapons/armor_stand_right.json",
+            r"data/hd/objects/armor_weapons/weapon_rack_1.json",
+            r"data/hd/objects/armor_weapons/weapon_rack_2.json",
+            r"data/hd/objects/armor_weapons/weapon_rack_left.json",
+            r"data/hd/objects/armor_weapons/weapon_rack_right.json",
+            r"data/hd/objects/caskets/act_3_dungeon_casket.json",
+            r"data/hd/objects/caskets/arcane_casket_1.json",
+            r"data/hd/objects/caskets/baal_tomb_1.json",
+            r"data/hd/objects/caskets/baal_tomb_2.json",
+            r"data/hd/objects/caskets/baal_tomb_3.json",
+            r"data/hd/objects/caskets/casket_1.json",
+            r"data/hd/objects/caskets/casket_2.json",
+            r"data/hd/objects/caskets/casket_3.json",
+            r"data/hd/objects/caskets/casket_4.json",
+            r"data/hd/objects/caskets/casket_5.json",
+            r"data/hd/objects/caskets/casket_6.json",
+            r"data/hd/objects/caskets/desert_coffin.json",
+            r"data/hd/objects/caskets/ground_tomb.json",
+            r"data/hd/objects/caskets/mummy_casket.json",
+            r"data/hd/objects/caskets/tomb_act_2.json",
+            r"data/hd/objects/caskets/tomb_baal_1.json",
+            r"data/hd/objects/caskets/tomb_baal_2.json",
+            r"data/hd/objects/caskets/tomb_baal_3.json",
+            r"data/hd/objects/caskets/tomb_baal_4.json",
+            r"data/hd/objects/caskets/tomb_baal_5.json",
+            r"data/hd/objects/caskets/tomb_baal_6.json",
+            r"data/hd/objects/caskets/tomb_baal_7.json",
+            r"data/hd/objects/caskets/tomb_baal_8.json",
+            r"data/hd/objects/caskets/tomb_baal_9.json",
+            r"data/hd/objects/caskets/yet_another_tomb.json",
+            r"data/hd/objects/characters/burned_body_1_act_1.json",
+            r"data/hd/objects/characters/corpse_1_act_3.json",
+            r"data/hd/objects/characters/corpse_2_act_3.json",
+            r"data/hd/objects/characters/corpse_3.json",
+            r"data/hd/objects/characters/corpse_skeleton.json",
+            r"data/hd/objects/characters/damned_v_1.json",
+            r"data/hd/objects/characters/damned_v_2.json",
+            r"data/hd/objects/characters/dead_barbarian.json",
+            r"data/hd/objects/characters/dead_palace_guard.json",
+            r"data/hd/objects/characters/dead_person.json",
+            r"data/hd/objects/characters/dead_person_again.json",
+            r"data/hd/objects/characters/dungeon_guy.json",
+            r"data/hd/objects/characters/guard_corpse_2_act_2.json",
+            r"data/hd/objects/characters/guard_on_a_stick.json",
+            r"data/hd/objects/characters/harem_guard_1.json",
+            r"data/hd/objects/characters/harem_guard_2.json",
+            r"data/hd/objects/characters/harem_guard_3.json",
+            r"data/hd/objects/characters/harem_guard_4.json",
+            r"data/hd/objects/characters/jack_in_the_box_1.json",
+            r"data/hd/objects/characters/jack_in_the_box_2.json",
+            r"data/hd/objects/characters/rogue_corpse_1.json",
+            r"data/hd/objects/characters/rogue_corpse_2.json",
+            r"data/hd/objects/characters/rogue_rolling_corpse_1.json",
+            r"data/hd/objects/characters/rogue_staked_corpse_1.json",
+            r"data/hd/objects/characters/rogue_staked_corpse_2.json",
+            r"data/hd/objects/characters/sewer_dungeon_body.json",
+            r"data/hd/objects/characters/wirt.json",
+            r"data/hd/objects/characters/yet_another_dead_body.json",
+            r"data/hd/objects/chests/arcane_chest_1.json",
+            r"data/hd/objects/chests/arcane_chest_2.json",
+            r"data/hd/objects/chests/arcane_chest_3.json",
+            r"data/hd/objects/chests/arcane_chest_4.json",
+            r"data/hd/objects/chests/chest_1_b.json",
+            r"data/hd/objects/chests/chest_2.json",
+            r"data/hd/objects/chests/chest_2_b.json",
+            r"data/hd/objects/chests/chest_3.json",
+            r"data/hd/objects/chests/chest_3_b.json",
+            r"data/hd/objects/chests/chest_4.json",
+            r"data/hd/objects/chests/chest_5.json",
+            r"data/hd/objects/chests/chest_6.json",
+            r"data/hd/objects/chests/chest_7.json",
+            r"data/hd/objects/chests/chest_8.json",
+            r"data/hd/objects/chests/chest_burial_r.json",
+            r"data/hd/objects/chests/chest_bur_i_all.json",
+            r"data/hd/objects/chests/chest_outdoor_1.json",
+            r"data/hd/objects/chests/chest_outdoor_2.json",
+            r"data/hd/objects/chests/chest_outdoor_3.json",
+            r"data/hd/objects/chests/chest_outdoor_4.json",
+            r"data/hd/objects/chests/cloth_chest_l.json",
+            r"data/hd/objects/chests/cloth_chest_r.json",
+            r"data/hd/objects/chests/consolation_chest.json",
+            r"data/hd/objects/chests/forgotten_tower_chest.json",
+            r"data/hd/objects/chests/jungle_chest.json",
+            r"data/hd/objects/chests/jungle_chest_2.json",
+            r"data/hd/objects/chests/large_chest_l.json",
+            r"data/hd/objects/chests/large_chest_r.json",
+            r"data/hd/objects/chests/sewer_chest.json",
+            r"data/hd/objects/chests/sewer_chest_large_left.json",
+            r"data/hd/objects/chests/sewer_chest_med_right.json",
+            r"data/hd/objects/chests/sewer_chest_tall_left.json",
+            r"data/hd/objects/chests/sewer_chest_tall_right.json",
+            r"data/hd/objects/chests/snow_chest_l.json",
+            r"data/hd/objects/chests/snow_chest_r.json",
+            r"data/hd/objects/chests/snow_cloth_chest_l.json",
+            r"data/hd/objects/chests/snow_cloth_chest_r.json",
+            r"data/hd/objects/chests/snow_wood_chest_l.json",
+            r"data/hd/objects/chests/snow_wood_chest_r.json",
+            r"data/hd/objects/chests/special_chest_100.json",
+            r"data/hd/objects/chests/tomb_chest_1.json",
+            r"data/hd/objects/chests/tomb_chest_2.json",
+            r"data/hd/objects/chests/travincal_chest_large_left.json",
+            r"data/hd/objects/chests/travincal_chest_large_right.json",
+            r"data/hd/objects/chests/travincal_chest_med_left.json",
+            r"data/hd/objects/chests/travincal_chest_med_right.json",
+            r"data/hd/objects/chests/wood_chest_l.json",
+            r"data/hd/objects/chests/wood_chest_r.json",
+            r"data/hd/objects/destructibles/barrel.json",
+            r"data/hd/objects/destructibles/barrel_3.json",
+            r"data/hd/objects/destructibles/barrel_exploding.json",
+            r"data/hd/objects/destructibles/basket_1.json",
+            r"data/hd/objects/destructibles/basket_2.json",
+            r"data/hd/objects/destructibles/box_1.json",
+            r"data/hd/objects/destructibles/box_2.json",
+            r"data/hd/objects/destructibles/crate.json",
+            r"data/hd/objects/destructibles/dungeon_basket.json",
+            r"data/hd/objects/destructibles/dungeon_rock_pile.json",
+            r"data/hd/objects/destructibles/exploding_chest_100.json",
+            r"data/hd/objects/destructibles/e_jar_1.json",
+            r"data/hd/objects/destructibles/e_jar_2.json",
+            r"data/hd/objects/destructibles/e_jar_3.json",
+            r"data/hd/objects/destructibles/ice_cave_evil_urn.json",
+            r"data/hd/objects/destructibles/ice_cave_jar_1.json",
+            r"data/hd/objects/destructibles/ice_cave_jar_2.json",
+            r"data/hd/objects/destructibles/ice_cave_jar_3.json",
+            r"data/hd/objects/destructibles/ice_cave_jar_4.json",
+            r"data/hd/objects/destructibles/ice_cave_jar_5.json",
+            r"data/hd/objects/destructibles/jug_outdoor_1.json",
+            r"data/hd/objects/destructibles/jug_outdoor_2.json",
+            r"data/hd/objects/destructibles/pillar_2.json",
+            r"data/hd/objects/destructibles/urn_1.json",
+            r"data/hd/objects/destructibles/urn_2.json",
+            r"data/hd/objects/destructibles/urn_3.json",
+            r"data/hd/objects/destructibles/urn_4.json",
+            r"data/hd/objects/destructibles/urn_5.json",
+            r"data/hd/objects/env_manmade/barrel_2.json",
+            r"data/hd/objects/env_manmade/bookshelf_1.json",
+            r"data/hd/objects/env_manmade/bookshelf_2.json",
+            r"data/hd/objects/env_manmade/compelling_orb.json",
+            r"data/hd/objects/env_manmade/hole_in_ground.json",
+            r"data/hd/objects/env_organic/cocoon_1.json",
+            r"data/hd/objects/env_organic/cocoon_2.json",
+            r"data/hd/objects/env_organic/goo_pile.json",
+            r"data/hd/objects/env_organic/sewer_rat_nest.json",
+            r"data/hd/objects/env_pillars/ancients_altar.json",
+            r"data/hd/objects/env_pillars/ice_cave_object_1.json",
+            r"data/hd/objects/env_pillars/inside_altar.json",
+            r"data/hd/objects/env_pillars/jungle_pillar_0.json",
+            r"data/hd/objects/env_pillars/jungle_pillar_1.json",
+            r"data/hd/objects/env_pillars/jungle_pillar_2.json",
+            r"data/hd/objects/env_pillars/jungle_pillar_3.json",
+            r"data/hd/objects/env_pillars/mephisto_pillar_1.json",
+            r"data/hd/objects/env_pillars/mephisto_pillar_2.json",
+            r"data/hd/objects/env_pillars/mephisto_pillar_3.json",
+            r"data/hd/objects/env_pillars/obelisk_1.json",
+            r"data/hd/objects/env_pillars/obelisk_2.json",
+            r"data/hd/objects/env_pillars/object_1_temple.json",
+            r"data/hd/objects/env_pillars/object_2_temple.json",
+            r"data/hd/objects/env_pillars/snowy_generic_name.json",
+            r"data/hd/objects/env_pillars/steeg_stone.json",
+            r"data/hd/objects/env_pillars/stone_stash.json",
+            r"data/hd/objects/env_pillars/tower_tome.json",
+            r"data/hd/objects/env_skeletons/e_shit.json",
+            r"data/hd/objects/env_skeletons/hell_bone_pile.json",
+            r"data/hd/objects/env_skeletons/inner_hell_object_1.json",
+            r"data/hd/objects/env_skeletons/inner_hell_object_2.json",
+            r"data/hd/objects/env_skeletons/inner_hell_object_3.json",
+            r"data/hd/objects/env_skeletons/outer_hell_object_1.json",
+            r"data/hd/objects/env_skeletons/outer_hell_skeleton.json",
+            r"data/hd/objects/env_skeletons/skull_pile.json",
+            r"data/hd/objects/env_stone/hidden_stash.json",
+            r"data/hd/objects/env_stone/rock.json",
+            r"data/hd/objects/env_stone/rock_c.json",
+            r"data/hd/objects/env_stone/rock_d.json",
+            r"data/hd/objects/env_wood/log.json",
+        ]
+        return self.common_rename(_files, str(value) == "1")
 
 
     def switch_herald_level(self, value):

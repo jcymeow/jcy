@@ -195,17 +195,6 @@ class FeatureConfig:
                     "text": "游戏&环境",
                     "children": [
                         {
-                            "fid": Function.GAME_SETTING2.value,
-                            "type": CHECK,
-                            "text": "游戏设置2",
-                            "colspan": 100,
-                            "params": {
-                                "2": "隐藏边框&铰链",
-                                "5": "箱子增加蓝色火苗",
-                                "8": "添加 重开地狱游戏按钮"
-                            }
-                        },
-                        {
                             "fid": Function.CONTROLS_SETTING.value,
                             "type": CHECK,
                             "text": "控件设置",
@@ -875,11 +864,25 @@ class FeatureConfig:
                             "event": "添加快速难度按钮&点击角色创建最高难度游戏"
                         },
                         {
+                            "fid": Function.LAYOUTS_PANEL_BORDER_HIDE.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "面板",
+                            "event": "隐藏边框&铰链"
+                        },
+                        {
                             "fid": Function.LAYOUTS_PARTY_INFO_EXTRA.value,
                             "type": SWITCH,
                             "category": "布局",
                             "target": "队伍",
                             "event": "展示等级/职业/位置"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_PAUSE_ADD_HELL.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "暂停面板",
+                            "event": "增加'重开地狱游戏'按钮"
                         },
                         {
                             "fid": Function.LAYOUTS_VENDOR_EXTRA.value,
@@ -908,6 +911,13 @@ class FeatureConfig:
                             "category": "本地化",
                             "target": "使者",
                             "event": "增加等级标注"
+                        },
+                        {
+                            "fid": Function.OBJECTS_CHEST_ADD_FLAME.value,
+                            "type": SWITCH,
+                            "category": "对象",
+                            "target": "箱子",
+                            "event": "增加蓝色火苗"
                         },
                         {
                             "fid": Function.OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT.value,
