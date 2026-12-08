@@ -162,12 +162,14 @@ class FileOperations:
                 try:
                     os.remove(full_path)
                 except Exception as e:
-                    print(e)
+                    return err_result(f"移除文件失败：{f}\n{e}")
 
         # 2.调用素材"移除"方法
         remove_method = asset.get(REMOVE_METHOD)
         if remove_method:
-            self.asset_execute(remove_method)
+            result = self.asset_execute(remove_method)
+            if not result.get("ok"):
+                return result
         
         # 3. 保存素材配置
         jcy_config.ASSET_CONFIG[asset_type] = 0

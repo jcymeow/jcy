@@ -1794,254 +1794,6 @@ class D2RLauncherApp(tk.Frame):
             return token  # 可能是明文
 
 
-class AssetSelectionDialog(tk.Toplevel):
-    """素材选择弹窗：取消了下拉框筛选，专注于展示和操作传入的 target_type 素材"""
-    def __init__(self, master, target_type, controller, asset_dir_var, main_ui):
-        super().__init__(master)
-        self.title("选择素材")
-        self.minsize(500, 400)
-        
-        self.controller = controller
-        self.target_type = target_type       # 目标素材类型编码 (如 "avatar")
-        self.asset_dir = asset_dir_var       # 共享主界面的 StringVar 路径
-        self.main_ui = main_ui               # 持有主界面引用，用于实时同步更新
-        
-        self._external_assets = ASSETS
-        self._types = ASSET_TYPE
-        self.asset_blocks = []
-        
-        # 根据传入的 target_type 找到对应的中文名称
-        self.type_zh = "未知类型"
-        for t in self._types:
-            if t.get("type") == self.target_type:
-                self.type_zh = t.get("zhCN")
-                break
-
-        # ---- 问题 2：计算弹窗相对于主界面的坐标偏移 (+40) ----
-        self.update_idletasks()  # 确保主窗口尺寸/坐标已更新
-        try:
-            # 获取主界面顶层窗口的坐标和大小
-            master_x = master.winfo_toplevel().winfo_x()
-            master_y = master.winfo_toplevel().winfo_y()
-            dialog_x = master_x + 40
-            dialog_y = master_y + 40
-            self.geometry(f"650x600+{dialog_x}+{dialog_y}")
-        except Exception:
-            self.geometry("650x600")
-
-        self._build_ui()
-        
-        # 模态弹窗设置
-        self.transient(master)
-        self.grab_set()
-        
-        # 初始过滤布局与刷新
-        self.refresh_status(update_layout=True)
-
-    def _build_ui(self):
-        # ---- 素材类型顶部栏 ----
-        filter_frame = tk.Frame(self)
-        filter_frame.pack(fill="x", pady=8, padx=10)
-        
-        # 问题 3：去除了下拉框，改为静态 Label 提示
-        tk.Label(filter_frame, text="素材类型：", font=("Microsoft YaHei", 10, "bold")).pack(side="left", padx=(4, 2))
-        tk.Label(filter_frame, text=self.type_zh, font=("Microsoft YaHei", 10), fg="#333333").pack(side="left", padx=4)
-
-        self.type_count_label = tk.Label(filter_frame, text="数量：0", fg="#666666")
-        self.type_count_label.pack(side="left", padx=20)
-
-        ttk.Separator(self, orient="horizontal").pack(fill="x", pady=4)
-
-        # ---- 滚动画布区域 ----
-        wrapper = tk.Frame(self)
-        wrapper.pack(fill="both", expand=True, padx=4, pady=4)
-
-        self.canvas = tk.Canvas(wrapper, highlightthickness=0)
-        self.canvas.pack(side="left", fill="both", expand=True)
-
-        scrollbar = ttk.Scrollbar(wrapper, orient="vertical", command=self.canvas.yview)
-        scrollbar.pack(side="right", fill="y")
-        self.canvas.configure(yscrollcommand=scrollbar.set)
-
-        self._tbl = tk.Frame(self.canvas)
-        self._canvas_window = self.canvas.create_window((0, 0), window=self._tbl, anchor="nw")
-
-        self._tbl.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
-        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(self._canvas_window, width=e.width))
-        self._tbl.grid_columnconfigure(0, weight=1)
-
-        # 鼠标滚轮绑定
-        def _on_mousewheel(event):
-            delta = int(event.delta / 120)
-            self.canvas.yview_scroll(-delta, "units")
-
-        self.canvas.bind("<Enter>", lambda e: self.canvas.bind_all("<MouseWheel>", _on_mousewheel))
-        self.canvas.bind("<Leave>", lambda e: self.canvas.unbind_all("<MouseWheel>"))
-
-        self._render_asset_blocks()
-
-    def _render_asset_blocks(self):
-        for child in self._tbl.winfo_children():
-            child.destroy()
-        self.asset_blocks.clear()
-
-        for i, asset in enumerate(self._external_assets):
-            frame = self._create_asset_block(asset)
-            frame.grid(row=i, column=0, padx=8, pady=6, sticky="nwes")
-            self.asset_blocks.append((asset, frame))
-
-    def _create_asset_block(self, asset):
-        title = asset.get('name') or '<unnamed>'
-        frame = tk.LabelFrame(self._tbl, text=f"  {title}  ", padx=10, pady=6)
-
-        tk.Label(frame, text=f"描述：{asset.get('description','')}", anchor='w', justify='left').pack(fill='x')
-        size_text = human_size(asset.get('size', 0)) if asset.get('size') else '未知'
-        tk.Label(frame, text=f"容量：{size_text}  |  作者：{asset.get('author','未知')}  |  出处：{asset.get('source','未知')}", anchor='w').pack(fill='x')
-
-        pb = ttk.Progressbar(frame, orient="horizontal", mode="determinate")
-        pb.pack(fill='x', pady=(4, 6))
-        frame.progress = pb
-
-        btn_frame = tk.Frame(frame)
-        btn_frame.pack(fill='x')
-
-        b_preview = tk.Button(btn_frame, text="预览", command=lambda url=asset.get('image'): self._preview(url))
-        b_download = tk.Button(btn_frame, text="下载", command=lambda a=asset, p=pb: self._download_asset_thread(a, p))
-        b_apply = tk.Button(btn_frame, text="应用", command=lambda a=asset: self._apply_asset(a))
-        b_remove = tk.Button(btn_frame, text="移除", command=lambda a=asset: self._remove_asset(a))
-        b_delete = tk.Button(btn_frame, text="删除", command=lambda a=asset: self._delete_asset(a))
-
-        for b in (b_preview, b_download, b_apply, b_remove, b_delete):
-            b.pack(side='left', padx=4, ipadx=4)
-
-        frame.buttons = {'preview': b_preview, 'download': b_download, 'apply': b_apply, 'remove': b_remove, 'delete': b_delete}
-        return frame
-
-    def refresh_status(self, update_layout=True):
-        applied_assets = {
-            v for v in jcy_config.ASSET_CONFIG.values()
-            if isinstance(v, int) and v > 0
-        }
-        row = 0
-
-        if update_layout:
-            count = sum(1 for a in self._external_assets if a.get("type") == self.target_type)
-            self.type_count_label.config(text=f"数量：{count}")
-
-        for asset, frame in self.asset_blocks:
-            try:
-                asset_id = asset["id"]
-                if update_layout:
-                    if asset.get('type') != self.target_type:
-                        frame.grid_forget()
-                    else:
-                        frame.grid(row=row, column=0, padx=8, pady=6, sticky='nwes')
-                        row += 1
-
-                # 按钮状态控制
-                asset_applied = asset_id in applied_assets
-                asset_package_exist = jcy_config.ASSET_PACKAGE.get(asset_id, False)
-
-                frame.buttons['apply'].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
-                frame.buttons['remove'].config(state=tk.NORMAL if asset_applied else tk.DISABLED)
-                frame.buttons['delete'].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
-            except Exception as e:
-                print(f"dialog refresh error: {e}")
-
-        self.update_idletasks()
-        bbox = self.canvas.bbox("all")
-        if bbox:
-            self.canvas.configure(scrollregion=bbox)
-        if update_layout:
-            self.canvas.yview_moveto(0)
-
-    def _download_asset_thread(self, asset, progress):
-        threading.Thread(target=self._download_asset, args=(asset, progress), daemon=True).start()
-
-    def _download_asset(self, asset, progress):
-        asset_dir = self.asset_dir.get().strip()
-        if not asset_dir:
-            self.after(0, lambda: messagebox.showerror('错误', '请先选择素材目录！'))
-            return
-        os.makedirs(asset_dir, exist_ok=True)
-        zip_path = os.path.join(asset_dir, asset.get('file', ''))
-        try:
-            self.after(0, lambda: progress.config(value=0))
-            resp = requests.get(asset.get('url'), stream=True, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
-            resp.raise_for_status()
-            total = int(resp.headers.get('content-length', 0))
-            downloaded = 0
-            last_percent = -1
-            with open(zip_path, 'wb') as f:
-                for chunk in resp.iter_content(8192):
-                    if chunk:
-                        f.write(chunk)
-                        downloaded += len(chunk)
-                        new_percent = int(downloaded / total * 100) if total else 0
-                        if new_percent != last_percent:
-                            last_percent = new_percent
-                            progress.after(0, lambda v=new_percent: progress.config(value=v))
-            if not check_file_md5(zip_path, asset.get('md5', '')):
-                try: os.remove(zip_path)
-                except: pass
-                raise Exception('MD5 校验失败')
-            jcy_config.ASSET_PACKAGE[asset["id"]] = True
-        except Exception as exc:
-            self.after(0, lambda e=exc: messagebox.showerror('下载失败', str(e)))
-        finally:
-            progress.after(0, lambda: progress.config(value=0))
-            # 问题 4：下载完成标记存在，通知弹窗刷新同时让主界面也刷新
-            self.after(0, lambda: (self.refresh_status(update_layout=False), self.main_ui.refresh_main_list()))
-
-    def _preview(self, url):
-        if not url: return messagebox.showerror('错误', '没有预览链接。')
-        import webbrowser
-        webbrowser.open(url)
-
-    def _apply_asset(self, asset):
-        try:
-            asset_type = asset.get("type")
-            old_asset_id = jcy_config.ASSET_CONFIG.get(asset_type)
-            if old_asset_id and old_asset_id != 0:
-                old_asset = ASSET_DICT.get(old_asset_id)
-                if old_asset:
-                    self.controller.file_operations.remove_asset(old_asset)
-            result = self.controller.file_operations.apply_asset(asset)
-            if result.get("ok"): 
-                messagebox.showinfo("完成", result.get("message"))
-            else: 
-                messagebox.showerror("错误", result.get("message"))
-        except Exception as e: 
-            messagebox.showerror("错误", f"应用失败：{e}")
-        finally: 
-            # 问题 4：素材应用后，立刻同步刷新子窗口和主界面列表
-            self.refresh_status(update_layout=False)
-            self.main_ui.refresh_main_list()
-
-    def _remove_asset(self, asset):
-        try:
-            result = self.controller.file_operations.remove_asset(asset)
-            if result.get("ok"): messagebox.showinfo("完成", result.get("message"))
-            else: messagebox.showerror("错误", result.get("message"))
-        except Exception as e: messagebox.showerror("错误", f"移除失败：{e}")
-        finally: 
-            # 问题 4：素材移除后，立刻同步刷新子窗口和主界面列表
-            self.refresh_status(update_layout=False)
-            self.main_ui.refresh_main_list()
-
-    def _delete_asset(self, asset):
-        zip_path = os.path.join(self.asset_dir.get().strip(), asset.get('file',''))
-        if os.path.exists(zip_path) and messagebox.askyesno('确认', f"确定要删除 {asset.get('file')} 吗？"):
-            try:
-                os.remove(zip_path)
-                jcy_config.ASSET_PACKAGE[asset["id"]] = False
-                messagebox.showinfo('完成', '素材包已删除。')
-            except Exception as e: messagebox.showerror('错误', f'删除失败：{e}')
-        # 问题 4：素材物理删除后，立刻同步刷新
-        self.refresh_status(update_layout=False)
-        self.main_ui.refresh_main_list()
-
-
 class AssetManagerUI(tk.Frame):
     """主界面：列表形式展示各个素材类型的配置状态，支持长列表纵向滚动条"""
     def __init__(self, master, controller=None, mod_root=None, assets=None, categories=None):
@@ -2146,17 +1898,49 @@ class AssetManagerUI(tk.Frame):
             lbl_asset = tk.Label(row_frame, text=full_name, anchor="w", bg=row_bg, padx=5, fg="#333333" if full_name else "#999999")
             lbl_asset.grid(row=0, column=1, sticky="w", pady=6)
 
-            # 3. 选择按钮
+            # 3. 操作按钮
+            btn_frame = tk.Frame(row_frame, bg=row_bg)
+            btn_frame.grid(row=0, column=2, pady=4, padx=4, sticky="e")
+
+            btn_remove = tk.Button(
+                btn_frame,
+                text="移除已选素材",
+                command=lambda t=type_id: self._remove_selected_asset(t),
+                state=tk.NORMAL if current_asset_id in ASSET_DICT else tk.DISABLED
+            )
+            btn_remove.pack(side="left", padx=3)
+
             btn_select = tk.Button(
-                row_frame, 
-                text="选择素材", 
+                btn_frame,
+                text="选择素材",
                 command=lambda t=type_id: self._open_selection_dialog(t)
             )
-            btn_select.grid(row=0, column=2, pady=4, padx=10, sticky="e")
+            btn_select.pack(side="left", padx=3)
 
             # 分割线
             sep = ttk.Separator(self.table_body, orient="horizontal")
             sep.grid(row=grid_row_idx + 1, column=0, columnspan=3, sticky="ew", pady=0)
+
+    def _remove_selected_asset(self, target_type):
+        """移除当前素材类型已应用的素材"""
+        asset_id = jcy_config.ASSET_CONFIG.get(target_type, 0)
+        if not asset_id:
+            return
+
+        asset = ASSET_DICT.get(asset_id)
+        if not asset:
+            return messagebox.showerror("错误", f"找不到素材包：{asset_id}")
+
+        try:
+            result = self.controller.file_operations.remove_asset(asset)
+            if result.get("ok"):
+                messagebox.showinfo("完成", result.get("message"))
+            else:
+                messagebox.showerror("错误", result.get("message"))
+        except Exception as e:
+            messagebox.showerror("错误", f"移除失败：{e}")
+        finally:
+            self.refresh_main_list()
 
     def _open_selection_dialog(self, target_type):
         # 传递 self 作为 main_ui 参数以便弹窗执行操作时实时回写刷新
@@ -2190,8 +1974,9 @@ class AssetSelectionDialog(tk.Toplevel):
         self.asset_dir = asset_dir_var       
         self.main_ui = main_ui               
         
-        self._external_assets = ASSETS
-        self._types = ASSET_TYPE
+        # 与主界面共用同一份素材列表和类型配置
+        self._external_assets = main_ui._external_assets
+        self._types = main_ui._types
         self.asset_blocks = []
         
         self.type_zh = "未知类型"
@@ -2293,20 +2078,16 @@ class AssetSelectionDialog(tk.Toplevel):
         b_preview = tk.Button(btn_frame, text="预览", command=lambda url=asset.get('image'): self._preview(url))
         b_download = tk.Button(btn_frame, text="下载", command=lambda a=asset, p=pb: self._download_asset_thread(a, p))
         b_apply = tk.Button(btn_frame, text="应用", command=lambda a=asset: self._apply_asset(a))
-        b_remove = tk.Button(btn_frame, text="移除", command=lambda a=asset: self._remove_asset(a))
         b_delete = tk.Button(btn_frame, text="删除", command=lambda a=asset: self._delete_asset(a))
 
-        for b in (b_preview, b_download, b_apply, b_remove, b_delete):
+        for b in (b_preview, b_download, b_apply, b_delete):
             b.pack(side='left', padx=4, ipadx=4)
 
-        frame.buttons = {'preview': b_preview, 'download': b_download, 'apply': b_apply, 'remove': b_remove, 'delete': b_delete}
+        frame.buttons = {'preview': b_preview, 'download': b_download, 'apply': b_apply, 'delete': b_delete}
         return frame
 
     def refresh_status(self, update_layout=True):
-        applied_assets = {
-            v for v in jcy_config.ASSET_CONFIG.values()
-            if isinstance(v, int) and v > 0
-        }
+        """刷新素材块的显示状态及按钮可用状态。"""
         row = 0
 
         if update_layout:
@@ -2317,18 +2098,15 @@ class AssetSelectionDialog(tk.Toplevel):
             try:
                 asset_id = asset["id"]
                 if update_layout:
-                    if asset.get('type') != self.target_type:
+                    if asset.get("type") != self.target_type:
                         frame.grid_forget()
                     else:
-                        frame.grid(row=row, column=0, padx=8, pady=6, sticky='nwes')
+                        frame.grid(row=row, column=0, padx=8, pady=6, sticky="nwes")
                         row += 1
 
-                asset_applied = asset_id in applied_assets
                 asset_package_exist = jcy_config.ASSET_PACKAGE.get(asset_id, False)
-
-                frame.buttons['apply'].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
-                frame.buttons['remove'].config(state=tk.NORMAL if asset_applied else tk.DISABLED)
-                frame.buttons['delete'].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
+                frame.buttons["apply"].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
+                frame.buttons["delete"].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
             except Exception as e:
                 print(f"dialog refresh error: {e}")
 
@@ -2345,18 +2123,28 @@ class AssetSelectionDialog(tk.Toplevel):
     def _download_asset(self, asset, progress):
         asset_dir = self.asset_dir.get().strip()
         if not asset_dir:
-            self.after(0, lambda: messagebox.showerror('错误', '请先选择素材目录！'))
+            self.after(0, lambda: messagebox.showerror("错误", "请先选择素材目录！"))
             return
-        os.makedirs(asset_dir, exist_ok=True)
-        zip_path = os.path.join(asset_dir, asset.get('file', ''))
+
         try:
+            os.makedirs(asset_dir, exist_ok=True)
+            zip_path = os.path.join(asset_dir, asset.get("file", ""))
+            if not asset.get("file"):
+                raise ValueError("素材包文件名为空")
+
             self.after(0, lambda: progress.config(value=0))
-            resp = requests.get(asset.get('url'), stream=True, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+            resp = requests.get(
+                asset.get("url"),
+                stream=True,
+                timeout=15,
+                headers={"User-Agent": "Mozilla/5.0"}
+            )
             resp.raise_for_status()
-            total = int(resp.headers.get('content-length', 0))
+            total = int(resp.headers.get("content-length", 0))
             downloaded = 0
             last_percent = -1
-            with open(zip_path, 'wb') as f:
+
+            with open(zip_path, "wb") as f:
                 for chunk in resp.iter_content(8192):
                     if chunk:
                         f.write(chunk)
@@ -2365,16 +2153,23 @@ class AssetSelectionDialog(tk.Toplevel):
                         if new_percent != last_percent:
                             last_percent = new_percent
                             progress.after(0, lambda v=new_percent: progress.config(value=v))
-            if not check_file_md5(zip_path, asset.get('md5', '')):
-                try: os.remove(zip_path)
-                except: pass
-                raise Exception('MD5 校验失败')
+
+            if not check_file_md5(zip_path, asset.get("md5", "")):
+                try:
+                    os.remove(zip_path)
+                except OSError:
+                    pass
+                raise Exception("MD5 校验失败")
+
             jcy_config.ASSET_PACKAGE[asset["id"]] = True
         except Exception as exc:
-            self.after(0, lambda e=exc: messagebox.showerror('下载失败', str(e)))
+            self.after(0, lambda e=exc: messagebox.showerror("下载失败", str(e)))
         finally:
             progress.after(0, lambda: progress.config(value=0))
-            self.after(0, lambda: (self.refresh_status(update_layout=False), self.main_ui.refresh_main_list()))
+            self.after(0, lambda: (
+                self.refresh_status(update_layout=False),
+                self.main_ui.refresh_main_list()
+            ))
 
     def _preview(self, url):
         if not url: return messagebox.showerror('错误', '没有预览链接。')
@@ -2382,28 +2177,33 @@ class AssetSelectionDialog(tk.Toplevel):
         webbrowser.open(url)
 
     def _apply_asset(self, asset):
+        """应用素材；若原素材移除失败，则停止应用新素材。"""
         try:
             asset_type = asset.get("type")
-            old_asset_id = jcy_config.ASSET_CONFIG.get(asset_type)
-            if old_asset_id and old_asset_id != 0:
-                old_asset = ASSET_DICT.get(old_asset_id)
-                if old_asset:
-                    self.controller.file_operations.remove_asset(old_asset)
-            result = self.controller.file_operations.apply_asset(asset)
-            if result.get("ok"): messagebox.showinfo("完成", result.get("message"))
-            else: messagebox.showerror("错误", result.get("message"))
-        except Exception as e: messagebox.showerror("错误", f"应用失败：{e}")
-        finally: 
-            self.refresh_status(update_layout=False)
-            self.main_ui.refresh_main_list()
+            if not asset_type or asset_type not in {t.get("type") for t in self._types}:
+                messagebox.showerror("错误", "素材类型无效")
+                return
 
-    def _remove_asset(self, asset):
-        try:
-            result = self.controller.file_operations.remove_asset(asset)
-            if result.get("ok"): messagebox.showinfo("完成", result.get("message"))
-            else: messagebox.showerror("错误", result.get("message"))
-        except Exception as e: messagebox.showerror("错误", f"移除失败：{e}")
-        finally: 
+            old_asset_id = jcy_config.ASSET_CONFIG.get(asset_type, 0)
+            if old_asset_id:
+                old_asset = ASSET_DICT.get(old_asset_id)
+                if not old_asset:
+                    messagebox.showerror("错误", f"找不到原素材包：{old_asset_id}")
+                    return
+
+                remove_result = self.controller.file_operations.remove_asset(old_asset)
+                if not remove_result.get("ok"):
+                    messagebox.showerror("错误", remove_result.get("message", "原素材移除失败"))
+                    return
+
+            result = self.controller.file_operations.apply_asset(asset)
+            if result.get("ok"):
+                messagebox.showinfo("完成", result.get("message"))
+            else:
+                messagebox.showerror("错误", result.get("message"))
+        except Exception as e:
+            messagebox.showerror("错误", f"应用失败：{e}")
+        finally:
             self.refresh_status(update_layout=False)
             self.main_ui.refresh_main_list()
 
