@@ -292,6 +292,10 @@ class FeatureController:
             Function.ITEM_NOTIFICATION.value: self.file_operations.modify_item_notification,
             
             # --- Switch区 ---
+            # 环境.动画.屏蔽(启动/开场/过场/结尾动画)
+            Function.ENV_ANIMATION_BLOCK.value: self.file_operations.switch_animation_block,
+            # 环境.元素.隐藏(提升加载速度, 碰撞体积仍然存在)
+            Function.ENV_ELEMENT_HIDE.value: self.file_operations.switch_element_hide,
             # 环境.A1高塔地牢.添加方向指引
             Function.ENV_TOWER_CELLAR_ADD_POINTER.value: self.file_operations.switch_tower_cellar_pointer,
             # 环境.A2墓穴.添加方向指引

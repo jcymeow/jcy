@@ -1487,6 +1487,12 @@ class Function(Enum):
     ITEM_FILTER = "ItemFilter"
 
     # Switch 
+    ENV_A3_TRAVINCAL_BLOCK = "EnvTravincalBlock"
+    ENV_A4_FORT_BLOCK = "EnvFortBlock"
+    ENV_A4_LAVA_BLOCK = "EnvLavaBlock"
+    ENV_A4_GATE_BLOCK = "EnvGateBlock"
+    ENV_ANIMATION_BLOCK = "EnvAnimationBlock"
+    ENV_ELEMENT_HIDE = "EnvElementHide"
     ENV_TOWER_CELLAR_ADD_POINTER = "EnvTowerCellarAddPointer"
     ENV_TOMB_ADD_POINTER = "EnvTombAddPointer"
     ENV_HATE_DURANCE_ADD_POINTER = "EnvHateDuranceAddPointer"

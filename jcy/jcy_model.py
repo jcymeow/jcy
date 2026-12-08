@@ -759,6 +759,20 @@ class FeatureConfig:
                     "text": "开关设置",
                     "children": [
                         {
+                            "fid": Function.ENV_ANIMATION_BLOCK.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "动画",
+                            "event": "屏蔽(启动/开场/过场/结尾动画)"
+                        },                       
+                        {
+                            "fid": Function.ENV_ELEMENT_HIDE.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "元素",
+                            "event": "隐藏(提升加载速度, 碰撞体积仍然存在)"
+                        },
+                        {
                             "fid": Function.ENV_TOWER_CELLAR_ADD_POINTER.value,
                             "type": SWITCH,
                             "category": "环境",
