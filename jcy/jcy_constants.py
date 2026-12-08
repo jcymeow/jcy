@@ -1499,7 +1499,10 @@ class Function(Enum):
     ENV_WORLD_STONE_ADD_POINTER = "EnvWorldStoneAddPointer"
     ENV_WEATHER_EVENT_TERROR_ZONE = "EnvWeatherEventTerrorZone"
     ENV_VIS_BRIGHTEN = "EnvVisBrighten"
+
     EXCEL_STATES_REMOVE_BODY = "ExcelStatesRemoveBody"
+
+    LAYOUTS_CHARACTER_SELECT_EXTRA = "LayoutsCharacterSelectExtra"
     LAYOUTS_CHARACTER_STATS_EXTRA = "LayoutsCharacterStatsExtra"
     LAYOUTS_CONTEXTMENU_ZOOMIN = "LayoutsContextmenuZoomin"
     LAYOUTS_HIRELING_INVENTORY_EXTRA = "LayoutsHirelingInventoryExtra"
@@ -1512,14 +1515,19 @@ class Function(Enum):
     LAYOUTS_PARTY_INFO_EXTRA = "LayoutsPartyInfoExtra"
     LAYOUTS_PAUSE_ADD_HELL = "LayoutsPauseAddHell"
     LAYOUTS_VENDOR_EXTRA = "LayoutsVendorExtra"
+    
     LOCAL_DATE_FORMAT_TIMESTAMP = "LocalDateFormatTimestamp"
     LOCAL_DIABLO_CLONE_ADD_PROGRESS = "LocalDiabloCloneAddProgress"
     LOCAL_HERALD_ADD_LEVEL = "LocalHeraldAddLevel"
+    
     OBJECTS_CHEST_ADD_FLAME = "ObjectsChestAddFlame"
     OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT = "ObjectsIceCaveEvilUrnAddLight"
+    
     SHRINE_EXPERIENCE_EXTRA = "ShrineExperienceExtra"
     SHRINE_GEM_EXTRA = "ShrineGemExtra"
+    
     SPRITE_CUBE_TRANSPARENT = "SpriteCubeTransparent"
+    
     TEXTURES_CORNER_SHADOW = "TexturesCornerShadow"
 
 

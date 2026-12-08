@@ -822,6 +822,13 @@ class FeatureConfig:
                             "event": "寻找药水/物品后尸体消失"
                         },
                         {
+                            "fid": Function.LAYOUTS_CHARACTER_SELECT_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "角色选择",
+                            "event": "选择框紧凑化(显示更多角色)"
+                        },
+                        {
                             "fid": Function.LAYOUTS_CHARACTER_STATS_EXTRA.value,
                             "type": SWITCH,
                             "category": "布局",

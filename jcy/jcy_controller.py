@@ -318,6 +318,8 @@ class FeatureController:
             Function.LOCAL_HERALD_ADD_LEVEL.value: self.file_operations.switch_herald_level,
             # 布局.敌意.强化展示效果
             Function.LAYOUTS_HOSTILITY_SCALE_UP.value: self.file_operations.switch_hostility_scale_up,
+            # 布局.角色选择.扩展选择框紧凑化(显示更多角色)
+            Function.LAYOUTS_CHARACTER_SELECT_EXTRA.value: self.file_operations.switch_character_select,
             # 布局.角色属性.扩展(添加各职业施法档位提示)
             Function.LAYOUTS_CHARACTER_STATS_EXTRA.value: self.file_operations.switch_character_stats,
             # 布局.好友功能菜单.放大

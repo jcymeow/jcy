@@ -7848,6 +7848,15 @@ class FileOperations:
         return count, total
 
 
+    def switch_character_select(self, value):
+        """布局.角色选择.扩展选择框紧凑化(显示更多角色)"""
+
+        _files = [
+            r"data/global/ui/layouts/characterselectpanelhd.json",
+        ]
+        return self.common_rename(_files, str(value) == "1")
+
+
     def switch_character_stats(self, value):
         """布局.角色属性.扩展"""
 
