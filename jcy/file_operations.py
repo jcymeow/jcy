@@ -178,20 +178,29 @@ class FileOperations:
         return ok_result(f"{asset.get('name')} 已移除")
 
 
-    def asset_execute(self, methods: list):
+    def asset_execute(self, methods: list) -> dict:
         """调用素材方法, 静默执行&打印异常"""
         for item in methods:
             name = item.get(METHOD)
             params = item.get(PARAMS)
             func = self.method_dict.get(name)
+
             if not func:
-                print(f"asset_execute -> unknown method: {name}")
-            if params:
-                result = func(params)
-            else:
-                result = func()
-            if not result.get("ok"):
-                print(f"asset_execute -> {name} -> {result.get("message")}")
+                return err_result(f"未知素材方法：{name}")
+
+            try:
+                if params:
+                    result = func(params)
+                else:
+                    result = func()
+
+                if not result.get("ok"):
+                    return result
+
+            except Exception as e:
+                return err_result(f"{name} 执行异常：{e}")
+
+        return ok_result("素材方法执行完成")
 
 
     def common_modify_excel(self, file, key, records):
