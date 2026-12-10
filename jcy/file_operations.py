@@ -913,25 +913,6 @@ class FileOperations:
         return summary
     
 
-    def select_monster_setting(self, keys: list):
-        """怪物设置"""
-        if keys is None:
-            return (0, 0)
-        
-        funcs = []
-
-        # 开启 危险怪物标识
-        funcs.append(self.modify_monster_dangerous())
-
-        # 开启 怪物可见
-        funcs.append(self.modify_monster_visable())
-
-        results = [f for f in funcs]
-        summary = tuple(sum(values) for values in zip(*results))
-        
-        return summary
-
-
     def select_monster_light(self, radio: str):
         """怪物-光源"""
         if not radio:
@@ -1170,56 +1151,6 @@ class FileOperations:
                 count += 1
             except Exception as e:
                 print(f"[ERROR] {_file}: {e}")
-        
-        return count, total
-
-
-    def modify_monster_dangerous(self, isEnabled: Optional[bool] = None):
-        """修改怪物危险标记"""
-        # 危险标记怪物列表 = 娃娃, 电鬼, 牛头
-        # rename危险标记粒子文件, 完成危险标记开关
-        _files = [
-            r"data/global/excel/monstats2.txt",
-            r"data/hd/vfx2/particles/nickname/danger.particles",
-        ]
-
-        if isEnabled is None:
-            configs = jcy_config.SETTINGS.get(Function.MONSTER_SETTING.value, [])
-            isEnabled = "6" in configs
-
-        return self.common_rename(_files, isEnabled)
-
-    
-    def modify_monster_visable(self, isEnabled: Optional[bool] = None):
-        count = 0
-        total = 1
-        try:
-            if isEnabled is None:
-                configs = jcy_config.SETTINGS.get(Function.MONSTER_SETTING.value, [])
-                isEnabled = "7" in configs
-
-            path = os.path.join(MOD_PATH, r"data/global/excel/levels.txt")
-
-            rows = []
-            with open(path, "r", encoding="utf-8") as f:
-                reader = csv.DictReader(f, delimiter="\t")
-                fieldnames = reader.fieldnames
-                rows = list(reader)
-
-            for row in rows:
-                if row["Name"] in ("Null", "Expansion"):
-                    continue
-                # LOSDraw [B] 如果等于 1，则关卡会在绘制怪物之前检查玩家的视线。如果等于 0，则忽略此设置。
-                row["LOSDraw"] = 0 if isEnabled else 1
-
-            with open(path, "w", encoding="utf-8", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter='\t')
-                writer.writeheader()
-                writer.writerows(rows)
-            
-            count += 1
-        except Exception as e:
-            print(f"modify_monster_visable: {e}")
         
         return count, total
 
@@ -7575,6 +7506,36 @@ class FileOperations:
         return self.common_rename(_files, str(value) == "1")
 
 
+    def switch_monster_draw(self, value):
+        """Excel.关卡区域.怪物隔墙可见(不论视野)"""
+        try:
+            switch = str(value) == "1"
+            
+            path = os.path.join(MOD_PATH, r"data/global/excel/levels.txt")
+
+            rows = []
+            with open(path, "r", encoding="utf-8") as f:
+                reader = csv.DictReader(f, delimiter="\t")
+                fieldnames = reader.fieldnames
+                rows = list(reader)
+
+            for row in rows:
+                if row["Name"] in ("Null", "Expansion"):
+                    continue
+                # LOSDraw [B] 如果等于 1，则关卡会在绘制怪物之前检查玩家的视线。如果等于 0，则忽略此设置。
+                row["LOSDraw"] = 0 if switch else 1
+
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter='\t')
+                writer.writeheader()
+                writer.writerows(rows)
+            
+            return 1, 1
+        except Exception as e:
+            print(f"modify_monster_visable: {e}")
+            return 0, 1
+
+
     def switch_excel_monstats_automap(self, value):
         """Excel.怪物属性.Automap动态可见(怪物血条,词缀隐藏)"""
         switch = str(value) == "1"
@@ -8362,6 +8323,15 @@ class FileOperations:
         ]
         switch = str(value) == "1"
         return self.common_rename(_files, switch)
+
+
+    def switch_monster_danger(self, value):
+        """特效.危险怪物.添加叹号警示(冥河娃娃, 夜神, 电鬼类)"""
+        
+        _files = [
+            r"data/hd/vfx2/particles/nickname/danger.particles",
+        ]
+        return self.common_rename(_files, str(value) == "1")
 
 
     def save_win_config(self, data):

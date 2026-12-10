@@ -500,16 +500,6 @@ class FeatureConfig:
                             "type": "Separator"
                         },
                         {
-                            "fid": Function.MONSTER_SETTING.value,
-                            "type": CHECK,
-                            "text": "怪物-配置",
-                            "colspan": 100,
-                            "params": {
-                                "6": "开启 危险怪物标识",
-                                "7": "开启 怪物可见",
-                            }
-                        },
-                        {
                             "fid": Function.MONSTER_LIGHT.value,
                             "type": RADIO,
                             "text": "怪物-光源",
@@ -815,6 +805,13 @@ class FeatureConfig:
                             "event": "提升亮度"
                         },
                         {
+                            "fid": Function.EXCEL_LEVELS_MONSTER_DRAW.value,
+                            "type": SWITCH,
+                            "category": "Excel",
+                            "target": "关卡区域",
+                            "event": "怪物隔墙可见(不论视野)"
+                        },
+                        {
                             "fid": Function.EXCEL_MONSTATS_AUTOMAP.value,
                             "type": SWITCH,
                             "category": "Excel",
@@ -981,6 +978,13 @@ class FeatureConfig:
                             "category": "纹理",
                             "target": "屏幕四角",
                             "event": "祛除黑雾"
+                        },
+                        {
+                            "fid": Function.VFX_MONSTER_DANGER.value,
+                            "type": SWITCH,
+                            "category": "特效",
+                            "target": "危险怪物",
+                            "event": "添加叹号警示(冥河娃娃, 夜神, 电鬼)"
                         },
                     ]
                 }

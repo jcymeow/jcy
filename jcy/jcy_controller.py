@@ -255,8 +255,6 @@ class FeatureController:
 
             # 佣兵-头像设置
             Function.MERCENARY_SETTING.value: self.file_operations.modify_mercenary_setting,
-            # 怪物-配置
-            Function.MONSTER_SETTING.value: self.file_operations.select_monster_setting,
             # 怪物-光源
             Function.MONSTER_LIGHT.value: self.file_operations.select_monster_light,
             # 怪物-血条样式
@@ -309,6 +307,8 @@ class FeatureController:
             # 环境.场景.提升亮度
             Function.ENV_VIS_BRIGHTEN.value: self.file_operations.switch_env_vis_brighten,
 
+            # Excel.关卡区域.怪物隔墙可见(不论视野)
+            Function.EXCEL_LEVELS_MONSTER_DRAW.value: self.file_operations.switch_monster_draw,
             # Excel.怪物属性.Automap动态可见(怪物血条,词缀隐藏)
             Function.EXCEL_MONSTATS_AUTOMAP.value: self.file_operations.switch_excel_monstats_automap,
             # Excel.状态.寻找药水/物品后尸体消失
@@ -362,6 +362,9 @@ class FeatureController:
             
             # 纹理.屏幕四角.祛除黑雾
             Function.TEXTURES_CORNER_SHADOW.value: self.file_operations.switch_textures_vignette,
+            # 特效.危险怪物.添加叹号警示(冥河娃娃, 夜神, 电鬼类)
+            Function.VFX_MONSTER_DANGER.value: self.file_operations.switch_monster_danger,
+        
         }
 
 

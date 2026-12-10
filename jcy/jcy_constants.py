@@ -2004,7 +2004,6 @@ class Function(Enum):
     RES_PANEL = "ResPanel"
     SKILL_OFF_SOUNDS = "SkillOffSounds"
     MERCENARY_SETTING = "MercenarySetting"
-    MONSTER_SETTING = "MonsterSetting"
     MONSTER_LIGHT = "MonsterLight"
     MONSTER_HEALTH = "MonsterHealth"
     MONSTER_MISSILE = "MonsterMissile"
@@ -2042,6 +2041,7 @@ class Function(Enum):
     ENV_WEATHER_EVENT_TERROR_ZONE = "EnvWeatherEventTerrorZone"
     ENV_VIS_BRIGHTEN = "EnvVisBrighten"
 
+    EXCEL_LEVELS_MONSTER_DRAW = "ExcelLevelsMonsterDraw"
     EXCEL_MONSTATS_AUTOMAP = "ExcelMonstatsAutomap"
     EXCEL_STATES_REMOVE_BODY = "ExcelStatesRemoveBody"
 
@@ -2065,13 +2065,15 @@ class Function(Enum):
     
     OBJECTS_CHEST_ADD_FLAME = "ObjectsChestAddFlame"
     OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT = "ObjectsIceCaveEvilUrnAddLight"
-    
+
     SHRINE_EXPERIENCE_EXTRA = "ShrineExperienceExtra"
     SHRINE_GEM_EXTRA = "ShrineGemExtra"
     
     SPRITE_CUBE_TRANSPARENT = "SpriteCubeTransparent"
-    
+
     TEXTURES_CORNER_SHADOW = "TexturesCornerShadow"
+
+    VFX_MONSTER_DANGER = "VfxMonsterDanger"
 
 
 class Language(Enum):
