@@ -7575,6 +7575,24 @@ class FileOperations:
         return self.common_rename(_files, str(value) == "1")
 
 
+    def switch_excel_monstats_automap(self, value):
+        """Excel.怪物属性.Automap动态可见(怪物血条,词缀隐藏)"""
+        switch = str(value) == "1"
+
+        file1 = "data/global/excel/monstats.txt"
+        key1 = "Id"
+        records1 = {}
+        for k, v in MONSTATS_CONFIG.items():
+            if switch:
+                if k in MONSTER_BLACKLIST:
+                    records1[k] = {"NameStr": v, "interact": "1"} 
+                else:
+                    records1[k] = {"NameStr": "MonsterName", "interact": "1"} 
+            else:
+                records1[k] = {"NameStr": v, "interact": ""}
+        return self.common_modify_excel(file=file1, key=key1, records=records1)
+
+
     def switch_excel_states_remove_body(self, value):
         """Excel.状态.寻找药水/物品后尸体消失"""
         switch = str(value) == "1"

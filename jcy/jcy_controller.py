@@ -308,14 +308,19 @@ class FeatureController:
             Function.ENV_WEATHER_EVENT_TERROR_ZONE.value: self.file_operations.switch_event_terror_zone,
             # 环境.场景.提升亮度
             Function.ENV_VIS_BRIGHTEN.value: self.file_operations.switch_env_vis_brighten,
+
+            # Excel.怪物属性.Automap动态可见(怪物血条,词缀隐藏)
+            Function.EXCEL_MONSTATS_AUTOMAP.value: self.file_operations.switch_excel_monstats_automap,
             # Excel.状态.寻找药水/物品后尸体消失
             Function.EXCEL_STATES_REMOVE_BODY.value: self.file_operations.switch_excel_states_remove_body,
+            
             # 本地化.日期格式.开启'年-月-日 时:分:秒'
             Function.LOCAL_DATE_FORMAT_TIMESTAMP.value: self.file_operations.switch_date_format_timestamp,
             # 本地化.地表暗黑.增加进度标注
             Function.LOCAL_DIABLO_CLONE_ADD_PROGRESS.value: self.file_operations.switch_diablo_clone_progress,
             # 本地化.使者.增加等级标注
             Function.LOCAL_HERALD_ADD_LEVEL.value: self.file_operations.switch_herald_level,
+            
             # 布局.敌意.强化展示效果
             Function.LAYOUTS_HOSTILITY_SCALE_UP.value: self.file_operations.switch_hostility_scale_up,
             # 布局.角色选择.扩展选择框紧凑化(显示更多角色)
@@ -342,16 +347,19 @@ class FeatureController:
             Function.LAYOUTS_PAUSE_ADD_HELL.value: self.file_operations.switch_puase_add_hell, 
             # 布局.商店.左键单击购买
             Function.LAYOUTS_VENDOR_EXTRA.value: self.file_operations.switch_vendor_extra,
+            
             # 祭坛.经验祭坛.扩展(增加黑色光圈, 巴尔环)
             Function.SHRINE_EXPERIENCE_EXTRA.value: self.file_operations.switch_shrine_exprience,
             # 祭坛.宝石祭坛.扩展(增加黑色光圈, 语音提示, 巴尔环, 宝石标记)
             Function.SHRINE_GEM_EXTRA.value: self.file_operations.switch_shrine_gem,
+            
             # 精灵图.迷你盒子.透明化
             Function.SPRITE_CUBE_TRANSPARENT.value: self.file_operations.switch_cube_transparent,
             # 对象.箱子.增加蓝色火苗
             Function.OBJECTS_CHEST_ADD_FLAME.value: self.file_operations.switch_chest_add_flame,
             # 对象.Act5邪龛.增加光照效果
             Function.OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT.value: self.file_operations.switch_ice_cave_evil_urn_light,
+            
             # 纹理.屏幕四角.祛除黑雾
             Function.TEXTURES_CORNER_SHADOW.value: self.file_operations.switch_textures_vignette,
         }

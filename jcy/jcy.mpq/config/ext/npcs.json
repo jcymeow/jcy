@@ -350,6 +350,15 @@
         "sgTW": "士兵",
         "bnCN": "士兵"
     },
+    "MonsterName": {
+        "Key": "MonsterName",
+        "enUS": "",
+        "zhCN": "",
+        "zhTW": "",
+        "sgCN": "",
+        "sgTW": "",
+        "bnCN": ""
+    },
     "jghelp50800MagicItemsAffixTitle": {
         "enUS": " • Magic Items Affix •",
         "zhTW": " • 魔法裝備詞綴 •",

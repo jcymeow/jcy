@@ -663,6 +663,23 @@
     "zhCN": "士兵"
   },
   {
+    "id": 50100,
+    "Key": "MonsterName",
+    "enUS": "",
+    "zhTW": "",
+    "deDE": "",
+    "esES": "",
+    "frFR": "",
+    "itIT": "",
+    "koKR": "",
+    "plPL": "",
+    "esMX": "",
+    "jaJP": "",
+    "ptBR": "",
+    "ruRU": "",
+    "zhCN": ""
+  },
+  {
     "id": 50800,
     "Key": "jghelp50800MagicItemsAffixTitle",
     "enUS": " • Magic Items Affix •",

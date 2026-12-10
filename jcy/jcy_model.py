@@ -815,6 +815,13 @@ class FeatureConfig:
                             "event": "提升亮度"
                         },
                         {
+                            "fid": Function.EXCEL_MONSTATS_AUTOMAP.value,
+                            "type": SWITCH,
+                            "category": "Excel",
+                            "target": "怪物属性",
+                            "event": "Automap动态可见(怪物血条,词缀隐藏)"
+                        },
+                        {
                             "fid": Function.EXCEL_STATES_REMOVE_BODY.value,
                             "type": SWITCH,
                             "category": "Excel",
