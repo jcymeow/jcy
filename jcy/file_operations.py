@@ -2593,8 +2593,8 @@ class FileOperations:
                 print(f"[Error] {json_path}: {e}")
 
         # 修改重开地狱游戏 提示语, 当"添加 重开地狱游戏按钮"勾选时
-        setting2 = jcy_config.SETTINGS.get(Function.GAME_SETTING2.value)
-        if "8" in setting2:
+        hell_btn = jcy_config.SETTINGS.get(Function.LAYOUTS_PAUSE_ADD_HELL.value)
+        if hell_btn:
             pause_data = None                    
             pause_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/pauselayoutgardenhd.json")
             try:
