@@ -1,0 +1,88 @@
+{
+    "dependencies": {
+        "particles": [],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "tiara",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2664358397,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "component_skeleton",
+                    "filename": "data/hd/items/dropped_items/skeleton/dropped_items.skeleton",
+                    "enableWeaponAttachInertialization": false
+                },
+                {
+                    "type": "ChangeMeshLayersOnAttachComponent",
+                    "name": "entity_root_ChangeMeshLayersOnAttach",
+                    "defaultLayerChange": {
+                        "type": "MeshLayerChange",
+                        "name": "entity_root_ChangeMeshLayersOnAttach_defaultLayerChange",
+                        "layersToHide": 32,
+                        "layersToShow": 64
+                    },
+                    "playerClassOverrides": {
+                        "6": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Assassin",
+                            "layersToHide": 32,
+                            "layersToShow": 32
+                        },
+                        "4": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Barbarian",
+                            "layersToHide": 32,
+                            "layersToShow": 32
+                        },
+                        "5": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Druid",
+                            "layersToHide": 32,
+                            "layersToShow": 32
+                        },
+                        "7": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Warlock",
+                            "layersToHide": 0,
+                            "layersToShow": 0
+                        }
+                    }
+                },
+                {
+                    "type": "OverrideAttachmentTransformComponent",
+                    "name": "entity_root_OverrideAttachmentTransform",
+                    "playerClassTransforms": {}
+                }
+            ]
+        }
+    ]
+}

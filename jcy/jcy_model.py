@@ -826,6 +826,13 @@ class FeatureConfig:
                             "event": "寻找药水/物品后尸体消失"
                         },
                         {
+                            "fid": Function.ITEMS_MODEL_HIDE_HELMET.value,
+                            "type": SWITCH,
+                            "category": "物品",
+                            "target": "模型",
+                            "event": "隐藏头盔&头环(地面掉落模型也会隐藏, 请注意开启Alt)"
+                        },                        
+                        {
                             "fid": Function.LAYOUTS_CHARACTER_SELECT_EXTRA.value,
                             "type": SWITCH,
                             "category": "布局",

@@ -7576,7 +7576,44 @@ class FileOperations:
             }
         }
         return self.common_modify_excel(excel, key, records)
-    
+
+
+    def switch_items_model_hide_helmet(self, value):
+        """物品.模型.隐藏头盔&头环(地面掉落模型也会隐藏, 请注意开启Alt)"""
+
+        _files = [
+            "data/hd/items/armor/circlet/circlet.json",
+            "data/hd/items/armor/circlet/coronet.json",
+            "data/hd/items/armor/circlet/diadem.json",
+            "data/hd/items/armor/circlet/tiara.json",
+            "data/hd/items/armor/helmet/assault_helmet.json",
+            "data/hd/items/armor/helmet/avenger_guard.json",
+            "data/hd/items/armor/helmet/bone_helm.json",
+            "data/hd/items/armor/helmet/cap_hat.json",
+            "data/hd/items/armor/helmet/coif_of_glory.json",
+            "data/hd/items/armor/helmet/colbarbfrenzy_helm.json",
+            "data/hd/items/armor/helmet/colbarbthrow_helm.json",
+            "data/hd/items/armor/helmet/colossal_summons_great_helm.json",
+            "data/hd/items/armor/helmet/crown_of_thieves.json",
+            "data/hd/items/armor/helmet/crown.json",
+            "data/hd/items/armor/helmet/duskdeep.json",
+            "data/hd/items/armor/helmet/fanged_helm.json",
+            "data/hd/items/armor/helmet/full_helm.json",
+            "data/hd/items/armor/helmet/great_helm.json",
+            "data/hd/items/armor/helmet/helm.json",
+            "data/hd/items/armor/helmet/horazons_countenance.json",
+            "data/hd/items/armor/helmet/horned_helm.json",
+            "data/hd/items/armor/helmet/jawbone_cap.json",
+            "data/hd/items/armor/helmet/mask.json",
+            "data/hd/items/armor/helmet/ondals_almighty.json",
+            "data/hd/items/armor/helmet/rockstopper.json",
+            "data/hd/items/armor/helmet/skull_cap.json",
+            "data/hd/items/armor/helmet/unique_warlock_helm.json",
+            "data/hd/items/armor/helmet/war_bonnet.json",
+            "data/hd/items/armor/helmet/wormskull.json",
+        ]
+        return self.common_rename(_files, str(value) == "1")
+
 
     def switch_date_format_timestamp(self, value):
         """本地化.日期格式.开启'年-月-日 时:分:秒'"""

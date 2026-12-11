@@ -1,0 +1,127 @@
+{
+    "dependencies": {
+        "particles": [],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "mask",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2516503862,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "component_root",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "component_skeleton",
+                    "filename": "data/hd/items/dropped_items/skeleton/dropped_items.skeleton",
+                    "enableWeaponAttachInertialization": false
+                },
+                {
+                    "type": "ChangeMeshLayersOnAttachComponent",
+                    "name": "entity_root_ChangeMeshLayersOnAttach",
+                    "defaultLayerChange": {
+                        "type": "MeshLayerChange",
+                        "name": "entity_root_ChangeMeshLayersOnAttach_defaultLayerChange",
+                        "layersToHide": 32,
+                        "layersToShow": 128
+                    },
+                    "playerClassOverrides": {
+                        "0": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Amazon",
+                            "layersToHide": 32,
+                            "layersToShow": 64
+                        },
+                        "6": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Assassin",
+                            "layersToHide": 32,
+                            "layersToShow": 64
+                        },
+                        "4": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Barbarian",
+                            "layersToHide": 32,
+                            "layersToShow": 32
+                        },
+                        "3": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Paladin",
+                            "layersToHide": 32,
+                            "layersToShow": 64
+                        },
+                        "2": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Necromancer",
+                            "layersToHide": 32,
+                            "layersToShow": 64
+                        },
+                        "5": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Druid",
+                            "layersToHide": 32,
+                            "layersToShow": 64
+                        },
+                        "7": {
+                            "type": "MeshLayerChange",
+                            "name": "entity_root_ChangeMeshLayersOnAttach_playerClassOverrides_Warlock",
+                            "layersToHide": 8388608,
+                            "layersToShow": 64
+                        }
+                    }
+                },
+                {
+                    "type": "OverrideAttachmentTransformComponent",
+                    "name": "entity_root_OverrideAttachmentTransform",
+                    "playerClassTransforms": {}
+                },
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "entity_root_TransformDefinition",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "orientation": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0,
+                        "w": 1.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "inheritOnlyPosition": false
+                }
+            ]
+        }
+    ]
+}

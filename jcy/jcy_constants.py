@@ -2045,6 +2045,8 @@ class Function(Enum):
     EXCEL_MONSTATS_AUTOMAP = "ExcelMonstatsAutomap"
     EXCEL_STATES_REMOVE_BODY = "ExcelStatesRemoveBody"
 
+    ITEMS_MODEL_HIDE_HELMET = "ItemsModelHideHelmet"
+
     LAYOUTS_CHARACTER_SELECT_EXTRA = "LayoutsCharacterSelectExtra"
     LAYOUTS_CHARACTER_STATS_EXTRA = "LayoutsCharacterStatsExtra"
     LAYOUTS_CONTEXTMENU_ZOOMIN = "LayoutsContextmenuZoomin"

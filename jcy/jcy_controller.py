@@ -313,6 +313,9 @@ class FeatureController:
             Function.EXCEL_MONSTATS_AUTOMAP.value: self.file_operations.switch_excel_monstats_automap,
             # Excel.状态.寻找药水/物品后尸体消失
             Function.EXCEL_STATES_REMOVE_BODY.value: self.file_operations.switch_excel_states_remove_body,
+
+            # 物品.模型.隐藏头盔&头环(地面掉落模型也会隐藏, 请注意开启Alt)
+            Function.ITEMS_MODEL_HIDE_HELMET.value: self.file_operations.switch_items_model_hide_helmet,
             
             # 本地化.日期格式.开启'年-月-日 时:分:秒'
             Function.LOCAL_DATE_FORMAT_TIMESTAMP.value: self.file_operations.switch_date_format_timestamp,

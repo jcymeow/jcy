@@ -1,0 +1,47 @@
+{
+    "dependencies": {
+        "particles": [],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "colbarbfrenzy_helm",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 2135637408,
+            "components": [
+                {
+                    "type": "UnitRootComponent",
+                    "name": "entity_root_UnitRoot",
+                    "state_machine_filename": "data/hd/items/dropped_items/dropped_items_helms_flip_vert.json",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "entity_root_SkeletonDefinition",
+                    "filename": "data/hd/items/dropped_items/skeleton/dropped_items.skeleton",
+                    "enableWeaponAttachInertialization": false
+                }
+            ]
+        }
+    ]
+}

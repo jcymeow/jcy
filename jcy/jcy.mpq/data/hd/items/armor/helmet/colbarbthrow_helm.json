@@ -1,0 +1,65 @@
+{
+    "dependencies": {
+        "particles": [],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "colbarbthrow_helm",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 1919960225,
+            "components": [
+                {
+                    "type": "ModelDefinitionComponent",
+                    "name": "entity_root_ModelDefinition",
+                    "filename": "data/hd/items/armor/helmet/duskdeep/duskdeep.model",
+                    "visibleLayers": 1,
+                    "lightMask": 19,
+                    "shadowMask": 3,
+                    "ghostShadows": false,
+                    "floorModel": false,
+                    "terrainBlendEnableYUpBlend": false,
+                    "terrainBlendMode": 1
+                },
+                {
+                    "type": "ObjectEffectDefinitionComponent",
+                    "name": "entity_root_ObjectEffectDefinition",
+                    "filename": "data/hd/vfx/particles/character/enemy/colbarbthrow/vfx_colbarbthrow_head_objfx2.particles",
+                    "isWarlockWeaponVfx": false
+                },
+                {
+                    "type": "UnitRootComponent",
+                    "name": "entity_root_UnitRoot",
+                    "state_machine_filename": "",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                },
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "entity_root_SkeletonDefinition",
+                    "filename": "data/hd/items/dropped_items/skeleton/dropped_items.skeleton",
+                    "enableWeaponAttachInertialization": false
+                }
+            ]
+        }
+    ]
+}

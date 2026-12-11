@@ -1,0 +1,47 @@
+{
+    "dependencies": {
+        "particles": [],
+        "models": [],
+        "skeletons": [],
+        "animations": [],
+        "textures": [],
+        "physics": [],
+        "json": [],
+        "variantdata": [],
+        "objecteffects": [],
+        "other": []
+    },
+    "type": "UnitDefinition",
+    "name": "colossal_summons_great_helm",
+    "entities": [
+        {
+            "type": "Entity",
+            "name": "entity_root",
+            "id": 1288809510,
+            "components": [
+                {
+                    "type": "SkeletonDefinitionComponent",
+                    "name": "entity_root_components_SkeletonDefinitionComponent",
+                    "filename": "data/hd/items/dropped_items/skeleton/dropped_items.skeleton",
+                    "enableWeaponAttachInertialization": false
+                },
+                {
+                    "type": "UnitRootComponent",
+                    "name": "entity_root_components_UnitRootComponent",
+                    "state_machine_filename": "data/hd/items/dropped_items/dropped_items_helmet_flip_sw_faceup.json",
+                    "doNotInheritRotation": false,
+                    "rotationOverride": {
+                        "x": 0.0,
+                        "y": 0.3826834,
+                        "z": 0.0,
+                        "w": 0.9238795
+                    },
+                    "doNotUseHDHeight": false,
+                    "hideAllMeshWhenInOpenedMode": false,
+                    "onCreateEventName": "",
+                    "animations": []
+                }
+            ]
+        }
+    ]
+}
