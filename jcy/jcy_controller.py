@@ -34,14 +34,8 @@ class FeatureController:
         self.dialogs = "" 
         jcy_config.SETTINGS = {}
         
-        # 检查D2R.exe包是否存在
-        if not check_d2r_exists():
-            messagebox.showerror("错误", "请确认MOD包路径 Diablo II Resurrected/mods/jcy")
-            sys.exit(1)
-
-        # 检查MOD包是否存在
-        if not os.path.exists(MOD_PATH):
-            messagebox.showerror("错误", "请确认控制器'jcy 控制器.exe'和MOD包'jcy.mpq' 在同一路径")
+        # 定位 D2R.exe，并确定要改的 mods/jcy/jcy.mpq
+        if not self._locate_game():
             sys.exit(1)
 
         # 无配置文件,以默认文件为准
@@ -87,6 +81,9 @@ class FeatureController:
         # 初始化 UI (根据jcy_model, 并设置默认值)
         self.feature_config.all_features_config
         self.feature_view = FeatureView(master, self.feature_config.all_features_config, self)
+        d2r_dir = D2R_EXE.get().parent
+        if str(D2R_EXE.get()):
+            master.title(f"{APP_FULL_NAME} — {d2r_dir}")
 
         # 按照配置更新到UI
         self.feature_view.update_ui_state()
@@ -396,9 +393,198 @@ class FeatureController:
         # 更新 current_states
         jcy_config.SETTINGS = copy.deepcopy(self.feature_state_manager.loaded_states)
     
+    def _locate_game(self) -> bool:
+        """确定 D2R.exe 和要写入的 jcy.mpq。控制器可以放在任意目录。"""
+        self.master.update_idletasks()
+
+        classic = classic_d2r_exe()
+        if classic is not None and is_jcy_mod(local_mod_path()):
+            return self._bind_mod(classic)
+
+        saved = load_saved_d2r_exe()
+        if saved is not None and self._bind_mod(saved):
+            return True
+
+        found = search_d2r_exes()
+        while True:
+            picked = self._pick_d2r_exe(found)
+            if picked is None:
+                messagebox.showerror("错误", "未选择 D2R.exe，控制器无法继续。", parent=self.master)
+                return False
+            if self._bind_mod(picked):
+                return True
+            again = messagebox.askyesno("游戏路径", "要重新选择 D2R.exe 吗？", parent=self.master)
+            if not again:
+                return False
+            found = search_d2r_exes()
+
+    def _bind_mod(self, d2r: Path) -> bool:
+        """让后续写文件落到这个游戏的 mods/jcy/jcy.mpq。"""
+        game_mod = game_mod_path(d2r)
+        bundled = local_mod_path()
+
+        if is_jcy_mod(game_mod):
+            self._use_game(d2r, game_mod)
+            return True
+
+        if is_jcy_mod(bundled):
+            link = d2r.parent / "mods" / "jcy"
+            if link.exists():
+                messagebox.showerror(
+                    "错误",
+                    f"游戏里还没有可用的 jcy 模组：\n{game_mod}\n\n"
+                    f"{link} 已经存在，没法自动建链接。\n"
+                    "请把 jcy.mpq 放进这个目录，或先处理掉现有的 jcy 文件夹。",
+                    parent=self.master,
+                )
+                return False
+
+            create = messagebox.askyesno(
+                "链接模组",
+                f"这个游戏里还没有 jcy 模组。\n\n"
+                f"控制器旁边有一份：\n{bundled}\n\n"
+                f"是否在游戏里建立目录链接？\n{link}\n→ {get_app_dir()}",
+                parent=self.master,
+            )
+            if not create:
+                messagebox.showerror("错误", "没有可用的 jcy.mpq，控制器无法继续。", parent=self.master)
+                return False
+
+            ok, detail = create_directory_link(get_app_dir(), link)
+            if not ok:
+                messagebox.showerror("链接失败", detail, parent=self.master)
+                return False
+            if not is_jcy_mod(game_mod):
+                messagebox.showerror("错误", f"链接已创建，但仍找不到：\n{game_mod}", parent=self.master)
+                return False
+            self._use_game(d2r, game_mod)
+            return True
+
+        messagebox.showerror(
+            "错误",
+            f"找不到 jcy.mpq。\n\n"
+            f"请把模组放到：\n{game_mod}\n\n"
+            "或者和控制器放在同一目录后再启动。",
+            parent=self.master,
+        )
+        return False
+
+    def _use_game(self, d2r: Path, game_mod: Path) -> None:
+        D2R_EXE.set(d2r)
+        MOD_PATH.set(game_mod)
+        save_d2r_exe(d2r)
+
+    def _pick_d2r_exe(self, candidates: list[Path]) -> Path | None:
+        if not candidates:
+            return self._browse_d2r()
+
+        if len(candidates) == 1:
+            only = candidates[0]
+            use_found = messagebox.askyesno(
+                "找到游戏",
+                f"已找到 D2R.exe：\n{only}\n\n使用这个游戏目录？\n选「否」可以手动指定。",
+                parent=self.master,
+            )
+            if use_found:
+                return only
+            return self._browse_d2r()
+
+        return self._choose_d2r_dialog(candidates)
+
+    def _choose_d2r_dialog(self, candidates: list[Path]) -> Path | None:
+        dialog = tk.Toplevel(self.master)
+        dialog.title("选择 D2R.exe")
+        dialog.transient(self.master)
+        dialog.grab_set()
+        dialog.resizable(True, False)
+        chosen = {"path": None}
+
+        ttk_label = tk.Label(dialog, text="找到多个 D2R.exe，请选择要使用的游戏：")
+        ttk_label.pack(anchor="w", padx=12, pady=(12, 6))
+
+        listbox = tk.Listbox(dialog, width=100, height=min(8, len(candidates)))
+        for candidate in candidates:
+            listbox.insert(tk.END, str(candidate))
+        listbox.selection_set(0)
+        listbox.pack(fill="both", expand=True, padx=12, pady=4)
+
+        buttons = tk.Frame(dialog)
+        buttons.pack(fill="x", padx=12, pady=12)
+
+        def use_selected():
+            selection = listbox.curselection()
+            if not selection:
+                return
+            chosen["path"] = candidates[selection[0]]
+            dialog.destroy()
+
+        def browse():
+            path = self._browse_d2r()
+            if path is not None:
+                chosen["path"] = path
+                dialog.destroy()
+
+        def cancel():
+            dialog.destroy()
+
+        tk.Button(buttons, text="使用选中的", command=use_selected).pack(side="left", padx=4)
+        tk.Button(buttons, text="浏览其他路径", command=browse).pack(side="left", padx=4)
+        tk.Button(buttons, text="取消", command=cancel).pack(side="right", padx=4)
+        listbox.bind("<Double-Button-1>", lambda _event: use_selected())
+        dialog.protocol("WM_DELETE_WINDOW", cancel)
+
+        dialog.update_idletasks()
+        width = dialog.winfo_width()
+        height = dialog.winfo_height()
+        x = self.master.winfo_rootx() + max(0, (self.master.winfo_width() - width) // 2)
+        y = self.master.winfo_rooty() + max(0, (self.master.winfo_height() - height) // 2)
+        dialog.geometry(f"+{x}+{y}")
+        dialog.wait_window()
+        return chosen["path"]
+
+    def _browse_d2r(self) -> Path | None:
+        while True:
+            selected = filedialog.askopenfilename(
+                parent=self.master,
+                title="选择 D2R.exe",
+                filetypes=[("D2R.exe", "D2R.exe"), ("可执行文件", "*.exe")],
+            )
+            if not selected:
+                return None
+            exe = Path(selected)
+            if exe.is_file() and exe.name.lower() == "d2r.exe":
+                return exe.resolve()
+            messagebox.showerror("错误", "请选择游戏目录里的 D2R.exe。", parent=self.master)
+
+    def choose_game_path(self):
+        """记住新的游戏路径。当前这次仍使用启动时定位到的模组。"""
+        current = D2R_EXE.get()
+        selected = filedialog.askopenfilename(
+            parent=self.master,
+            title="选择新的 D2R.exe，重新打开控制器后生效",
+            filetypes=[("D2R.exe", "D2R.exe"), ("可执行文件", "*.exe")],
+        )
+        if not selected:
+            return
+        exe = Path(selected)
+        if not exe.is_file() or exe.name.lower() != "d2r.exe":
+            messagebox.showerror("错误", "请选择游戏目录里的 D2R.exe。", parent=self.master)
+            return
+        exe = exe.resolve()
+        if current and os.path.normcase(str(exe)) == os.path.normcase(str(current)):
+            messagebox.showinfo("游戏路径", f"当前已经是这个游戏：\n{exe}", parent=self.master)
+            return
+        save_d2r_exe(exe)
+        messagebox.showinfo(
+            "游戏路径",
+            f"已记住：\n{exe}\n\n重新打开控制器后，会改这个游戏里的 mods\\jcy\\jcy.mpq。\n"
+            f"这一次仍然使用：\n{current}",
+            parent=self.master,
+        )
+
     def run_mklink_process(self):
-        # 源目录
-        source_dir = os.path.dirname(MOD_PATH)
+        # 源目录：当前正在修改的那一份模组所在的 mods/jcy
+        source_dir = os.path.dirname(str(MOD_PATH))
         link_name = "jcy"
 
         # 1. 选择目标位置
@@ -415,33 +601,12 @@ class FeatureController:
         else:
             # 如果用户选的是游戏根目录，则拼上 mods
             target_path = os.path.join(target_parent, "mods", link_name)
-        
-        # 自动创建中间的 mods 文件夹（如果不存在）
-        # mklink 要求其父目录必须存在，否则会失败
-        parent_dir = os.path.dirname(target_path)
-        if not os.path.exists(parent_dir):
-            try:
-                os.makedirs(parent_dir)
-            except Exception as e:
-                messagebox.showerror("权限错误", f"无法创建目录: {parent_dir}\n请尝试以管理员身份运行程序。")
-                return
-        
-        # 2. 构建并执行命令
-        cmd_source = os.path.normpath(source_dir)
-        cmd_target = os.path.normpath(target_path)
-        
-        # Windows 的 mklink 命令
-        command = f'mklink /d "{cmd_target}" "{cmd_source}"'
 
-        try:
-            # 执行命令
-            result = subprocess.check_output(command, shell=True, stderr=subprocess.STDOUT, text=True)
-            messagebox.showinfo("执行成功", f"符号链接已创建！\n\n输出信息：\n{result}")
-        except subprocess.CalledProcessError as e:
-            # 常见错误：管理员权限不足、目标已存在
-            messagebox.showerror("执行失败", f"错误详情：\n{e.output}")
-        except Exception as e:
-            messagebox.showerror("异常", str(e))
+        ok, detail = create_directory_link(source_dir, target_path)
+        if ok:
+            messagebox.showinfo("执行成功", f"符号链接已创建！\n\n输出信息：\n{detail}")
+        else:
+            messagebox.showerror("执行失败", f"错误详情：\n{detail}")
 
 
     def apply_settings_with_loading(self):
@@ -594,6 +759,33 @@ class LoadingDialog(tk.Toplevel):
         self._running = False
         self.grab_release()
         self.destroy()
+
+
+def create_directory_link(source, link) -> tuple[bool, str]:
+    """把 link 建成指向 source 的目录符号链接。调用方需要已有管理员权限。"""
+    source = os.path.normpath(str(source))
+    link = os.path.normpath(str(link))
+    if '"' in source or '"' in link:
+        return False, "路径里不能包含引号。"
+
+    parent_dir = os.path.dirname(link)
+    if not os.path.exists(parent_dir):
+        try:
+            os.makedirs(parent_dir)
+        except OSError as error:
+            return False, f"无法创建目录: {parent_dir}\n{error}\n请尝试以管理员身份运行程序。"
+
+    if os.path.lexists(link):
+        return False, f"目标已存在：{link}"
+
+    command = f'mklink /d "{link}" "{source}"'
+    try:
+        output = subprocess.check_output(command, shell=True, stderr=subprocess.STDOUT, text=True)
+    except subprocess.CalledProcessError as error:
+        return False, (error.output or str(error)).strip()
+    except OSError as error:
+        return False, str(error)
+    return True, (output or "").strip()
 
 
 if not getattr(sys, 'frozen', False):
