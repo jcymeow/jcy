@@ -90,7 +90,7 @@ class FeatureView:
         self._tray_cleanup_done = False
 
         # 绑定窗口销毁事件
-        master.protocol('WM_DELETE_WINDOW', self.minimize_to_tray)
+        master.protocol('WM_DELETE_WINDOW', self._quit_app)
         master.bind("<Destroy>", self._on_destroy)
 
     def _create_ui(self):
@@ -102,6 +102,9 @@ class FeatureView:
         self.appdata_button.pack(side=tk.LEFT, padx=10, ipady=5)
 
         self.appdata_button = ttk.Button(button_frame, text="创建MOD链接", command=self.controller.run_mklink_process)
+        self.appdata_button.pack(side=tk.LEFT, padx=10, ipady=5)
+
+        self.appdata_button = ttk.Button(button_frame, text="游戏路径", command=self.controller.choose_game_path)
         self.appdata_button.pack(side=tk.LEFT, padx=10, ipady=5)
 
         self.appdata_button = ttk.Button(

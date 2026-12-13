@@ -1,7 +1,11 @@
+import ctypes
 import os
+import re
+import string
+import sys
+import winreg
 from pathlib import Path
 import json
-import sys
 from jcy_constants import *
 
 def get_config_path() -> Path:
@@ -67,12 +71,237 @@ def get_app_dir():
         return Path(__file__).resolve().parent
     
 
+class MutablePath(os.PathLike):
+    """已 import 出去的路径。直接改模块全局变量，其他文件仍拿着旧绑定。"""
+
+    def __init__(self, path):
+        self._path = Path(path)
+
+    def set(self, path) -> None:
+        self._path = Path(path)
+
+    def get(self) -> Path:
+        return self._path
+
+    def __fspath__(self) -> str:
+        return os.fspath(self._path)
+
+    def __str__(self) -> str:
+        return str(self._path)
+
+    def __repr__(self) -> str:
+        return f"MutablePath({self._path!r})"
+
+
 def check_d2r_exists():
-    app_dir = get_app_dir()
+    return classic_d2r_exe() is not None
 
-    d2r_path = (app_dir / "../../D2R.exe").resolve()
 
-    return d2r_path.exists()
+def classic_d2r_exe() -> Path | None:
+    """控制器放在 Mods/jcy 时，上两级就是 D2R.exe。"""
+    d2r_path = (get_app_dir() / "../../D2R.exe").resolve()
+    if d2r_path.is_file() and d2r_path.name.lower() == "d2r.exe":
+        return d2r_path
+    return None
+
+
+def d2r_path_file() -> Path:
+    base_dir = Path(os.environ["LOCALAPPDATA"]) / D2R_MOD_JCY
+    base_dir.mkdir(parents=True, exist_ok=True)
+    return base_dir / D2R_EXE_PATH
+
+
+def load_saved_d2r_exe() -> Path | None:
+    file_path = d2r_path_file()
+    if not file_path.is_file():
+        return None
+    text = file_path.read_text(encoding="utf-8").strip().strip('"')
+    return _existing_d2r_exe(text)
+
+
+def save_d2r_exe(path) -> None:
+    d2r_path_file().write_text(str(Path(path)), encoding="utf-8")
+
+
+def is_jcy_mod(path) -> bool:
+    mod_path = Path(path)
+    return mod_path.is_dir() and (
+        (mod_path / "modinfo.json").is_file() or (mod_path / "data").is_dir()
+    )
+
+
+def game_mod_path(d2r_exe) -> Path:
+    return Path(d2r_exe).parent / "mods" / "jcy" / JCY_DOT_MPQ
+
+
+def local_mod_path() -> Path:
+    return get_app_dir() / JCY_DOT_MPQ
+
+
+def search_d2r_exes() -> list[Path]:
+    """在注册表、战网安装记录和常见目录里找 D2R.exe，不扫描整个磁盘。"""
+    candidates = []
+    candidates.extend(_registry_d2r_exes())
+    candidates.extend(_product_db_d2r_exes())
+    candidates.extend(_common_d2r_exes())
+
+    found = []
+    seen = set()
+    for candidate in candidates:
+        exe = _existing_d2r_exe(candidate)
+        if exe is None:
+            continue
+        key = os.path.normcase(str(exe))
+        if key in seen:
+            continue
+        seen.add(key)
+        found.append(exe)
+    return found
+
+
+def _existing_d2r_exe(path) -> Path | None:
+    if not path:
+        return None
+    try:
+        exe = Path(path)
+    except (TypeError, ValueError):
+        return None
+    if exe.name.lower() != "d2r.exe":
+        return None
+    try:
+        if exe.is_file():
+            return exe.resolve()
+    except OSError:
+        return None
+    return None
+
+
+def _is_d2r_display_name(name: str) -> bool:
+    folded = name.casefold()
+    if "diablo" in folded and "resurrect" in folded:
+        return True
+    if "暗黑" in name and ("重制" in name or "狱火" in name):
+        return True
+    return False
+
+
+def _registry_d2r_exes() -> list[str]:
+    roots = [
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"),
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"),
+        (winreg.HKEY_CURRENT_USER, r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"),
+        (winreg.HKEY_CURRENT_USER, r"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"),
+    ]
+    found = []
+    for hive, subkey in roots:
+        try:
+            with winreg.OpenKey(hive, subkey) as root:
+                count = winreg.QueryInfoKey(root)[0]
+                for index in range(count):
+                    try:
+                        name = winreg.EnumKey(root, index)
+                        with winreg.OpenKey(root, name) as key:
+                            display_name, _ = winreg.QueryValueEx(key, "DisplayName")
+                            if not _is_d2r_display_name(str(display_name)):
+                                continue
+                            found.extend(_exe_hints_from_uninstall_key(key))
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    return found
+
+
+def _exe_hints_from_uninstall_key(key) -> list[str]:
+    hints = []
+    for value_name in ("InstallLocation", "DisplayIcon", "InstallSource"):
+        try:
+            raw, _ = winreg.QueryValueEx(key, value_name)
+        except OSError:
+            continue
+        text = str(raw).strip().strip('"')
+        if not text:
+            continue
+        text = text.split(",")[0].strip().strip('"')
+        if text.lower().endswith("d2r.exe"):
+            hints.append(text)
+        else:
+            hints.append(str(Path(text) / "D2R.exe"))
+    return hints
+
+
+def _product_db_d2r_exes() -> list[str]:
+    program_data = os.environ.get("PROGRAMDATA", r"C:\ProgramData")
+    database = Path(program_data) / "Battle.net" / "Agent" / "product.db"
+    try:
+        if not database.is_file() or database.stat().st_size > 32 * 1024 * 1024:
+            return []
+        data = database.read_bytes()
+    except OSError:
+        return []
+    return _exe_paths_in_bytes(data)
+
+
+def _exe_paths_in_bytes(data: bytes) -> list[str]:
+    found = []
+    ascii_paths = re.compile(
+        rb"[A-Za-z]:\\(?:[^\\\x00-\x1f:*?\"<>|]+\\){0,16}D2R\.exe",
+        re.IGNORECASE,
+    )
+    for match in ascii_paths.finditer(data):
+        found.append(match.group(0).decode("ascii"))
+
+    needle = "D2R.exe".encode("utf-16le")
+    start = 0
+    while True:
+        index = data.find(needle, start)
+        if index < 0:
+            break
+        start = index + 2
+        begin = max(0, index - 600)
+        chunk = data[begin:index + len(needle)]
+        if (index - begin) % 2:
+            chunk = chunk[1:]
+        text = chunk.decode("utf-16le", errors="ignore")
+        found.extend(
+            re.findall(
+                r"[A-Za-z]:\\(?:[^\\:*?\"<>|\r\n]+\\)*D2R\.exe",
+                text,
+                re.IGNORECASE,
+            )
+        )
+    return found
+
+
+def _common_d2r_exes() -> list[Path]:
+    relative_paths = [
+        Path("Diablo II Resurrected") / "D2R.exe",
+        Path("Program Files") / "Diablo II Resurrected" / "D2R.exe",
+        Path("Program Files (x86)") / "Diablo II Resurrected" / "D2R.exe",
+        Path("Games") / "Diablo II Resurrected" / "D2R.exe",
+        Path("Battle.net") / "Diablo II Resurrected" / "D2R.exe",
+        Path("暗黑破坏神 II 狱火重生") / "D2R.exe",
+        Path("暗黑破坏神2 重制版") / "D2R.exe",
+    ]
+    candidates = []
+    for env_name in ("ProgramFiles", "ProgramFiles(x86)"):
+        base = os.environ.get(env_name)
+        if base:
+            candidates.append(Path(base) / "Diablo II Resurrected" / "D2R.exe")
+
+    kernel32 = ctypes.windll.kernel32
+    kernel32.GetDriveTypeW.argtypes = [ctypes.c_wchar_p]
+    kernel32.GetDriveTypeW.restype = ctypes.c_uint
+    bitmask = kernel32.GetLogicalDrives()
+    for index, letter in enumerate(string.ascii_uppercase):
+        if not bitmask & (1 << index):
+            continue
+        root = f"{letter}:\\"
+        if kernel32.GetDriveTypeW(root) != 3:
+            continue
+        for relative in relative_paths:
+            candidates.append(Path(root) / relative)
+    return candidates
 
 
 # --- 文件名 ---
@@ -80,6 +309,8 @@ def check_d2r_exists():
 D2R_MOD_JCY = "D2R_Mod_jcy"
 # MOD目录
 JCY_DOT_MPQ = "jcy.mpq"
+# 记住的 D2R.exe 路径。放在 AppData，避免写进源码目录
+D2R_EXE_PATH = "d2r.exe.path"
 
 # --- 配置文件 ---
 # 版本文件
@@ -138,8 +369,10 @@ LOADING_PATH = get_assets_file(LOADING_GIF)
 DEFAULT_SETTINGS_PATH = get_assets_file(SETTINGS_JSON)
 # HANDLE64
 HANDLE64_PATH = get_bin_file(HANDLE64_EXE)
-# MOD路径
-MOD_PATH = get_data_file(JCY_DOT_MPQ)
+# MOD路径。启动后会改成所选游戏的 mods/jcy/jcy.mpq
+MOD_PATH = MutablePath(get_data_file(JCY_DOT_MPQ))
+# 本次使用的 D2R.exe
+D2R_EXE = MutablePath("")
 
 
 def ensure_appdata_files() -> bool:
@@ -252,4 +485,13 @@ __all__ = [
     'load_user_config',
     'merge_configs',
     'check_d2r_exists',
+    'classic_d2r_exe',
+    'load_saved_d2r_exe',
+    'save_d2r_exe',
+    'is_jcy_mod',
+    'game_mod_path',
+    'local_mod_path',
+    'search_d2r_exes',
+    'D2R_EXE',
+    'MutablePath',
 ]
