@@ -139,6 +139,10 @@ class FileOperations:
             if apply_method:
                 self.asset_execute(apply_method)
 
+            # HUD 皮肤会整份覆盖底栏布局，套用后再把知识卷轴按钮补回去
+            if self._asset_touches_hudpanel(asset):
+                self.ensure_skillbar_knowledge_button()
+
             # 8. 保存素材配置
             jcy_config.ASSET_CONFIG[asset_type] = asset_id
             self.save_asset_config()
@@ -170,6 +174,9 @@ class FileOperations:
             result = self.asset_execute(remove_method)
             if not result.get("ok"):
                 return result
+
+        if self._asset_touches_hudpanel(asset):
+            self.ensure_skillbar_knowledge_button()
         
         # 3. 保存素材配置
         jcy_config.ASSET_CONFIG[asset_type] = 0
@@ -324,6 +331,58 @@ class FileOperations:
         result = self.common_modify_excel(file="data/global/excel/monstats.txt", key="Id", records=param)
         return ok_result(result)
 
+
+    def _asset_touches_hudpanel(self, asset: dict) -> bool:
+        for path in asset.get("list", []):
+            if str(path).replace("\\", "/").endswith("data/global/ui/layouts/hudpanelhd.json"):
+                return True
+        return False
+
+    def ensure_skillbar_knowledge_button(self):
+        """在底栏左右技能之间补上知识卷轴按钮。已有则不重复添加。"""
+        json_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/hudpanelhd.json")
+        if not os.path.exists(json_path):
+            return
+        try:
+            with open(json_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            menu = self._find_widget(data, "MiniMenu")
+            if not menu:
+                return
+            children = menu.setdefault("children", [])
+            if any(child.get("name") == "MessagePanel" for child in children):
+                return
+            children.append({
+                "type": "ButtonWidget",
+                "name": "MessagePanel",
+                "fields": {
+                    "rect": {"x": 690, "y": -35, "scale": 0.5},
+                    "filename": "items\\misc\\quest\\book_of_skill",
+                    "hoveredFrame": 3,
+                    "onClickMessage": "PanelManager:TogglePanel:messagePanel",
+                    "pressLabelOffset": {"x": 0, "y": 2},
+                    "tooltipString": "@JcyKnowledge",
+                },
+            })
+            with open(json_path, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=4)
+        except Exception as e:
+            print(f"[ERROR] 补知识卷轴按钮失败：{e}")
+
+    def _find_widget(self, node, name):
+        if isinstance(node, dict):
+            if node.get("name") == name:
+                return node
+            for child in node.get("children") or []:
+                found = self._find_widget(child, name)
+                if found:
+                    return found
+        elif isinstance(node, list):
+            for item in node:
+                found = self._find_widget(item, name)
+                if found:
+                    return found
+        return None
 
     def modify_mini_buttons_fields(self, param: dict):
         """修改 迷你按钮栏属性"""

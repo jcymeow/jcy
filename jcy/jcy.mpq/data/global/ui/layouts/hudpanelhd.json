@@ -450,6 +450,25 @@
                     }
                 },
                 {
+                    "type": "ButtonWidget",
+                    "name": "MessagePanel",
+                    "fields": {
+                        "rect": {
+                            "x": 690,
+                            "y": -35,
+                            "scale": 0.5
+                        },
+                        "filename": "items\\misc\\quest\\book_of_skill",
+                        "hoveredFrame": 3,
+                        "onClickMessage": "PanelManager:TogglePanel:messagePanel",
+                        "pressLabelOffset": {
+                            "x": 0,
+                            "y": 2
+                        },
+                        "tooltipString": "@JcyKnowledge"
+                    }
+                },
+                {
                     "type": "MiniMenuButtonWidget",
                     "name": "MiniMenuPauseMenu",
                     "fields": {
